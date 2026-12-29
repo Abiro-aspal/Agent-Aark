@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" style="background:#F8FAFC; font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+
+    <linearGradient id="step1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+
+    <linearGradient id="step2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <linearGradient id="step3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <linearGradient id="step4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    <linearGradient id="step5Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#15803D" />
+    </linearGradient>
+
+    <filter id="shadowCard" x="-5%" y="-5%" width="115%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+
+    <marker id="arrowFlow" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M 0 1 L 13 7 L 0 13 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="80" y="60" width="3680" height="190" rx="28" fill="url(#headerGrad)" />
+  <text x="150" y="145" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">Agent AARK - End-to-End SRE Incident Workflow</text>
+  <text x="150" y="205" font-size="28" font-weight="400" fill="#94A3B8">Real-World SRE Use Case: EC2 High CPU Spike Alert to Autonomous Autonomous Remediation</text>
+
+  <!-- Use Case Badge -->
+  <g transform="translate(2900, 115)">
+    <rect x="0" y="0" width="780" height="80" rx="40" fill="#1E293B" stroke="#475569" stroke-width="2.5" />
+    <text x="390" y="50" font-size="26" font-weight="700" fill="#38BDF8" text-anchor="middle">🎯 Use Case: CloudWatch CPU Alarm (RB-011)</text>
+  </g>
+
+  <!-- ==================== 5 WORKFLOW CARDS (HORIZONTAL PROGRESSION) ==================== -->
+
+  <!-- CARD 1: INCIDENT INGESTION -->
+  <g transform="translate(80, 310)">
+    <rect x="0" y="0" width="670" height="1420" rx="30" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="3.5" filter="url(#shadowCard)" />
+    
+    <!-- Top Step Header -->
+    <rect x="0" y="0" width="670" height="150" rx="30" fill="url(#step1Grad)" />
+    <rect x="0" y="100" width="670" height="50" fill="url(#step1Grad)" />
+    <circle cx="80" cy="75" r="40" fill="#FFFFFF" />
+    <text x="80" y="90" font-size="42" font-weight="900" fill="#DC2626" text-anchor="middle">1</text>
+    <text x="145" y="70" font-size="34" font-weight="900" fill="#FFFFFF">ALARM TRIGGERED</text>
+    <text x="145" y="115" font-size="23" font-weight="600" fill="#FEE2E2">CloudWatch Alert / SRE Intake</text>
+
+    <!-- Content Blocks -->
+    <g transform="translate(45, 190)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#FEF2F2" stroke="#F87171" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#991B1B">🚨 Alarm Event Fired</text>
+      <text x="30" y="100" font-size="22" font-weight="600" fill="#1E293B">• Metric: Host CPU Spike &gt; 92%</text>
+      <text x="30" y="145" font-size="22" font-weight="600" fill="#1E293B">• Instance: agent-lnx-01 (EC2)</text>
+      <text x="30" y="190" font-size="22" font-weight="600" fill="#1E293B">• Duration: Sustained for &gt; 3 mins</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#7F1D1D">Severity: P1 - Critical Outage Threat</text>
+    </g>
+
+    <g transform="translate(45, 490)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#0F172A">🎫 ServiceNow Record Sync</text>
+      <text x="30" y="100" font-size="22" font-weight="500" fill="#334155">• Ticket: INC0010042 Created</text>
+      <text x="30" y="145" font-size="22" font-weight="500" fill="#334155">• State: 1 (New) ➔ 2 (In Progress)</text>
+      <text x="30" y="190" font-size="22" font-weight="500" fill="#334155">• Initial Work Notes logged</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#64748B">Auto-ingested into ITSM Hub feed</text>
+    </g>
+
+    <g transform="translate(45, 790)">
+      <rect x="0" y="0" width="580" height="560" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+      <text x="30" y="55" font-size="26" font-weight="800" fill="#0F172A">Diagnostic Payload</text>
+      <rect x="25" y="80" width="530" height="440" rx="12" fill="#0F172A" />
+      <text x="45" y="130" font-size="19" font-family="monospace" fill="#38BDF8">[CloudWatch Alert Stream]</text>
+      <text x="45" y="175" font-size="18" font-family="monospace" fill="#F8FAFC">Target: agent-lnx-01</text>
+      <text x="45" y="220" font-size="18" font-family="monospace" fill="#F8FAFC">CPU: 96.8% (Spike)</text>
+      <text x="45" y="265" font-size="18" font-family="monospace" fill="#F8FAFC">Load Average: 6.42, 4.18</text>
+      <text x="45" y="310" font-size="18" font-family="monospace" fill="#F8FAFC">Service: checkout-api</text>
+      <text x="45" y="370" font-size="19" font-family="monospace" fill="#FBBF24">Action Required:</text>
+      <text x="45" y="415" font-size="18" font-family="monospace" fill="#4ADE80">Dispatch SRE Agent AARK</text>
+      <text x="45" y="460" font-size="18" font-family="monospace" fill="#4ADE80">Runbook: RB-011</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: DIAGNOSTICS & RAG -->
+  <g transform="translate(830, 310)">
+    <rect x="0" y="0" width="670" height="1420" rx="30" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3.5" filter="url(#shadowCard)" />
+    
+    <rect x="0" y="0" width="670" height="150" rx="30" fill="url(#step2Grad)" />
+    <rect x="0" y="100" width="670" height="50" fill="url(#step2Grad)" />
+    <circle cx="80" cy="75" r="40" fill="#FFFFFF" />
+    <text x="80" y="90" font-size="42" font-weight="900" fill="#2563EB" text-anchor="middle">2</text>
+    <text x="145" y="70" font-size="34" font-weight="900" fill="#FFFFFF">SSM &amp; RAG LOOKUP</text>
+    <text x="145" y="115" font-size="23" font-weight="600" fill="#DBEAFE">Host Telemetry &amp; Vector Search</text>
+
+    <g transform="translate(45, 190)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#1E40AF">🔍 AWS SSM Diagnostics</text>
+      <text x="30" y="100" font-size="22" font-weight="600" fill="#1E293B">• Connects via AWS Systems Manager</text>
+      <text x="30" y="145" font-size="22" font-weight="600" fill="#1E293B">• Runs non-destructive top inspection</text>
+      <text x="30" y="190" font-size="22" font-weight="600" fill="#1E293B">• Rogue PID 14820 identified (94% CPU)</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#1D4ED8">Process: 'stress-ng --cpu 4'</text>
+    </g>
+
+    <g transform="translate(45, 490)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#9A3412">🗄️ Supabase pgvector RAG</text>
+      <text x="30" y="100" font-size="22" font-weight="500" fill="#1E293B">• Query encoded with Nemotron-3-embed</text>
+      <text x="30" y="145" font-size="22" font-weight="500" fill="#1E293B">• Matched: Runbook RB-011</text>
+      <text x="30" y="190" font-size="22" font-weight="500" fill="#1E293B">• Cosine similarity score: 0.94</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#C2410C">Confidence: High (L1 Autonomous Eligible)</text>
+    </g>
+
+    <g transform="translate(45, 790)">
+      <rect x="0" y="0" width="580" height="560" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+      <text x="30" y="55" font-size="26" font-weight="800" fill="#0F172A">Telemetry Findings</text>
+      <rect x="25" y="80" width="530" height="440" rx="12" fill="#0F172A" />
+      <text x="45" y="130" font-size="19" font-family="monospace" fill="#38BDF8">$ aws ssm send-command ...</text>
+      <text x="45" y="175" font-size="18" font-family="monospace" fill="#F8FAFC">PID   USER   %CPU  COMMAND</text>
+      <text x="45" y="220" font-size="18" font-family="monospace" fill="#F87171">14820 root   94.2  stress-ng-cpu</text>
+      <text x="45" y="265" font-size="18" font-family="monospace" fill="#94A3B8">102   system  1.2  systemd-journal</text>
+      <text x="45" y="325" font-size="19" font-family="monospace" fill="#FBBF24">RAG Matched Document:</text>
+      <text x="45" y="370" font-size="18" font-family="monospace" fill="#4ADE80">RB-011: Linux EC2 CPU</text>
+      <text x="45" y="415" font-size="18" font-family="monospace" fill="#4ADE80">Remediation: Safe kill</text>
+      <text x="45" y="460" font-size="18" font-family="monospace" fill="#4ADE80">Constraint: Protect systemd</text>
+    </g>
+  </g>
+
+  <!-- CARD 3: AI REASONING (NEMOTRON) -->
+  <g transform="translate(1580, 310)">
+    <rect x="0" y="0" width="670" height="1420" rx="30" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="3.5" filter="url(#shadowCard)" />
+    
+    <rect x="0" y="0" width="670" height="150" rx="30" fill="url(#step3Grad)" />
+    <rect x="0" y="100" width="670" height="50" fill="url(#step3Grad)" />
+    <circle cx="80" cy="75" r="40" fill="#FFFFFF" />
+    <text x="80" y="90" font-size="42" font-weight="900" fill="#7C3AED" text-anchor="middle">3</text>
+    <text x="145" y="70" font-size="34" font-weight="900" fill="#FFFFFF">AI REASONING</text>
+    <text x="145" y="115" font-size="23" font-weight="600" fill="#EDE9FE">NVIDIA Nemotron-3-Ultra 550B</text>
+
+    <g transform="translate(45, 190)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#FAF5FF" stroke="#A855F7" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#6B21A8">🧠 Multi-Turn Synthesis</text>
+      <text x="30" y="100" font-size="22" font-weight="600" fill="#1E293B">• Fuses raw telemetry + runbook steps</text>
+      <text x="30" y="145" font-size="22" font-weight="600" fill="#1E293B">• Identifies rogue compute loop</text>
+      <text x="30" y="190" font-size="22" font-weight="600" fill="#1E293B">• Enforces safety: never kill PID 1</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#7E22CE">Plans exact targeted remediation</text>
+    </g>
+
+    <g transform="translate(45, 490)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#0F172A">📋 Action Plan Formulation</text>
+      <text x="30" y="100" font-size="22" font-weight="500" fill="#334155">• Formulates command: 'kill -9 14820'</text>
+      <text x="30" y="145" font-size="22" font-weight="500" fill="#334155">• Defines post-kill verification check</text>
+      <text x="30" y="190" font-size="22" font-weight="500" fill="#334155">• Flags command as high-risk execution</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#64748B">Routes to Human Approval Gate</text>
+    </g>
+
+    <g transform="translate(45, 790)">
+      <rect x="0" y="0" width="580" height="560" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+      <text x="30" y="55" font-size="26" font-weight="800" fill="#0F172A">AI Reasoning Output</text>
+      <rect x="25" y="80" width="530" height="440" rx="12" fill="#0F172A" />
+      <text x="45" y="130" font-size="19" font-family="monospace" fill="#38BDF8">{</text>
+      <text x="65" y="175" font-size="18" font-family="monospace" fill="#F8FAFC">"rootCause": "Runaway stress workload",</text>
+      <text x="65" y="220" font-size="18" font-family="monospace" fill="#F8FAFC">"targetPid": 14820,</text>
+      <text x="65" y="265" font-size="18" font-family="monospace" fill="#F8FAFC">"riskLevel": "high_write",</text>
+      <text x="65" y="310" font-size="18" font-family="monospace" fill="#FBBF24">"requiresApproval": true,</text>
+      <text x="65" y="360" font-size="18" font-family="monospace" fill="#4ADE80">"action": "kill -9 14820",</text>
+      <text x="65" y="410" font-size="18" font-family="monospace" fill="#4ADE80">"verify": "check cpu &lt; 10%"</text>
+      <text x="45" y="460" font-size="19" font-family="monospace" fill="#38BDF8">}</text>
+    </g>
+  </g>
+
+  <!-- CARD 4: HUMAN APPROVAL GATE -->
+  <g transform="translate(2330, 310)">
+    <rect x="0" y="0" width="670" height="1420" rx="30" fill="#FFFFFF" stroke="#FDE68A" stroke-width="3.5" filter="url(#shadowCard)" />
+    
+    <rect x="0" y="0" width="670" height="150" rx="30" fill="url(#step4Grad)" />
+    <rect x="0" y="100" width="670" height="50" fill="url(#step4Grad)" />
+    <circle cx="80" cy="75" r="40" fill="#FFFFFF" />
+    <text x="80" y="90" font-size="42" font-weight="900" fill="#D97706" text-anchor="middle">4</text>
+    <text x="145" y="70" font-size="34" font-weight="900" fill="#FFFFFF">HUMAN SIGN-OFF</text>
+    <text x="145" y="115" font-size="23" font-weight="600" fill="#FEF3C7">SRE Operator Approval Gate</text>
+
+    <g transform="translate(45, 190)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#B45309">🛡️ Safety Gate Enforcement</text>
+      <text x="30" y="100" font-size="22" font-weight="600" fill="#1E293B">• Autonomous execution paused safely</text>
+      <text x="30" y="145" font-size="22" font-weight="600" fill="#1E293B">• MultiAgentAlertModal displayed in UI</text>
+      <text x="30" y="190" font-size="22" font-weight="600" fill="#1E293B">• Shows exact PID, host &amp; blast radius</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#92400E">Enforces enterprise audit compliance</text>
+    </g>
+
+    <g transform="translate(45, 490)">
+      <rect x="0" y="0" width="580" height="260" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#0F172A">👤 SRE Verification</text>
+      <text x="30" y="100" font-size="22" font-weight="500" fill="#334155">• On-Call SRE reviews diagnostic proof</text>
+      <text x="30" y="145" font-size="22" font-weight="500" fill="#334155">• Confirms process is non-critical test</text>
+      <text x="30" y="190" font-size="22" font-weight="500" fill="#334155">• One-click button: "Approve Kill"</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#64748B">Authorized by: operator:SRE_User</text>
+    </g>
+
+    <g transform="translate(45, 790)">
+      <rect x="0" y="0" width="580" height="560" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+      <text x="30" y="55" font-size="26" font-weight="800" fill="#0F172A">Interactive Approval Modal</text>
+      
+      <!-- Mock Modal Window -->
+      <rect x="25" y="80" width="530" height="440" rx="16" fill="#1E293B" stroke="#475569" stroke-width="2" />
+      <rect x="25" y="80" width="530" height="65" rx="16" fill="#0F172A" />
+      <text x="50" y="122" font-size="20" font-weight="700" fill="#F8FAFC">⚠️ SRE Approval Required: PID 14820</text>
+
+      <text x="50" y="185" font-size="18" fill="#94A3B8">Host: agent-lnx-01 | Load: 6.42</text>
+      <text x="50" y="225" font-size="18" fill="#94A3B8">Proposed Action: kill -9 14820</text>
+      <text x="50" y="265" font-size="18" fill="#4ADE80">Verification: RB-011 Passed</text>
+
+      <!-- Buttons -->
+      <rect x="50" y="320" width="230" height="65" rx="12" fill="#DC2626" />
+      <text x="165" y="360" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Reject Action</text>
+
+      <rect x="300" y="320" width="230" height="65" rx="12" fill="#16A34A" />
+      <text x="415" y="360" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Approve Kill ✓</text>
+
+      <text x="50" y="440" font-size="16" fill="#94A3B8">Status: Signed by SRE_User</text>
+    </g>
+  </g>
+
+  <!-- CARD 5: RESOLUTION & VERIFICATION -->
+  <g transform="translate(3080, 310)">
+    <rect x="0" y="0" width="680" height="1420" rx="30" fill="#FFFFFF" stroke="#86EFAC" stroke-width="3.5" filter="url(#shadowCard)" />
+    
+    <rect x="0" y="0" width="680" height="150" rx="30" fill="url(#step5Grad)" />
+    <rect x="0" y="100" width="680" height="50" fill="url(#step5Grad)" />
+    <circle cx="80" cy="75" r="40" fill="#FFFFFF" />
+    <text x="80" y="90" font-size="42" font-weight="900" fill="#16A34A" text-anchor="middle">5</text>
+    <text x="145" y="70" font-size="34" font-weight="900" fill="#FFFFFF">RESOLVED &amp; VERIFIED</text>
+    <text x="145" y="115" font-size="23" font-weight="600" fill="#DCFCE7">Host Recovered &amp; Ticket Closed</text>
+
+    <g transform="translate(45, 190)">
+      <rect x="0" y="0" width="590" height="260" rx="18" fill="#F0FDF4" stroke="#4ADE80" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#14532D">⚡ Execution &amp; Verification</text>
+      <text x="30" y="100" font-size="22" font-weight="600" fill="#1E293B">• AWS SSM executes 'kill -9 14820'</text>
+      <text x="30" y="145" font-size="22" font-weight="600" fill="#1E293B">• Host CPU immediately drops to 2.1%</text>
+      <text x="30" y="190" font-size="22" font-weight="600" fill="#1E293B">• System load normalizes to [0.18]</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#15803D">Recovery verified by read-back sensor</text>
+    </g>
+
+    <g transform="translate(45, 490)">
+      <rect x="0" y="0" width="590" height="260" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+      <text x="30" y="50" font-size="26" font-weight="800" fill="#0F172A">✅ ServiceNow Resolution</text>
+      <text x="30" y="100" font-size="22" font-weight="500" fill="#334155">• Ticket INC0010042 ➔ State 6 (Resolved)</text>
+      <text x="30" y="145" font-size="22" font-weight="500" fill="#334155">• Close Code: Solution provided</text>
+      <text x="30" y="190" font-size="22" font-weight="500" fill="#334155">• Full diagnostic post-mortem attached</text>
+      <text x="30" y="235" font-size="20" font-weight="400" fill="#64748B">Synchronized via REST Table API</text>
+    </g>
+
+    <g transform="translate(45, 790)">
+      <rect x="0" y="0" width="590" height="560" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+      <text x="30" y="55" font-size="26" font-weight="800" fill="#0F172A">Notification &amp; Audit</text>
+      <rect x="25" y="80" width="540" height="440" rx="12" fill="#0F172A" />
+      <text x="45" y="130" font-size="19" font-family="monospace" fill="#38BDF8">📧 AWS SNS Notification Sent:</text>
+      <text x="45" y="175" font-size="18" font-family="monospace" fill="#F8FAFC">To: sre-oncall@enterprise.com</text>
+      <text x="45" y="220" font-size="18" font-family="monospace" fill="#F8FAFC">Subject: INC0010042 RESOLVED</text>
+      <text x="45" y="265" font-size="18" font-family="monospace" fill="#4ADE80">Status: Recovered (CPU 2.1%)</text>
+      <text x="45" y="310" font-size="18" font-family="monospace" fill="#F8FAFC">MTTT: 42 seconds (Autonomous)</text>
+      <text x="45" y="370" font-size="19" font-family="monospace" fill="#FBBF24">ServiceNow Audit Note:</text>
+      <text x="45" y="415" font-size="18" font-family="monospace" fill="#94A3B8">[Agent AARK SRE Report Attached]</text>
+      <text x="45" y="460" font-size="18" font-family="monospace" fill="#4ADE80">Zero manual SSH logins required ✓</text>
+    </g>
+  </g>
+
+  <!-- ==================== WORKFLOW CONNECTOR ARROWS BETWEEN CARDS ==================== -->
+  <path d="M 750 1020 L 830 1020" stroke="#94A3B8" stroke-width="6" marker-end="url(#arrowFlow)" />
+  <path d="M 1500 1020 L 1580 1020" stroke="#94A3B8" stroke-width="6" marker-end="url(#arrowFlow)" />
+  <path d="M 2250 1020 L 2330 1020" stroke="#94A3B8" stroke-width="6" marker-end="url(#arrowFlow)" />
+  <path d="M 3000 1020 L 3080 1020" stroke="#94A3B8" stroke-width="6" marker-end="url(#arrowFlow)" />
+
+  <!-- ==================== BOTTOM METRICS SUMMARY STRIP ==================== -->
+  <g transform="translate(80, 1870)">
+    <rect x="0" y="0" width="3680" height="230" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3" filter="url(#shadowCard)" />
+    
+    <g transform="translate(80, 60)">
+      <text x="0" y="45" font-size="44" font-weight="900" fill="#2563EB">42s</text>
+      <text x="0" y="90" font-size="22" font-weight="700" fill="#0F172A">Mean Time to Triage</text>
+      <text x="0" y="125" font-size="20" font-weight="400" fill="#64748B">From alert to verified diagnosis</text>
+    </g>
+
+    <line x1="800" y1="40" x2="800" y2="190" stroke="#E2E8F0" stroke-width="2" />
+
+    <g transform="translate(900, 60)">
+      <text x="0" y="45" font-size="44" font-weight="900" fill="#16A34A">100%</text>
+      <text x="0" y="90" font-size="22" font-weight="700" fill="#0F172A">Safe Human Guardrails</text>
+      <text x="0" y="125" font-size="20" font-weight="400" fill="#64748B">Destructive commands require SRE sign-off</text>
+    </g>
+
+    <line x1="1680" y1="40" x2="1680" y2="190" stroke="#E2E8F0" stroke-width="2" />
+
+    <g transform="translate(1780, 60)">
+      <text x="0" y="45" font-size="44" font-weight="900" fill="#7C3AED">0</text>
+      <text x="0" y="90" font-size="22" font-weight="700" fill="#0F172A">Manual SSH Logins</text>
+      <text x="0" y="125" font-size="20" font-weight="400" fill="#64748B">Zero bastion hops; executed via AWS SSM</text>
+    </g>
+
+    <line x1="2560" y1="40" x2="2560" y2="190" stroke="#E2E8F0" stroke-width="2" />
+
+    <g transform="translate(2660, 60)">
+      <text x="0" y="45" font-size="44" font-weight="900" fill="#EA580C">Bi-Directional</text>
+      <text x="0" y="90" font-size="22" font-weight="700" fill="#0F172A">ServiceNow ITSM Sync</text>
+      <text x="0" y="125" font-size="20" font-weight="400" fill="#64748B">Automatic State 6 (Resolved) &amp; audit notes</text>
+    </g>
+  </g>
+</svg>

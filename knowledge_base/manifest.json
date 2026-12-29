@@ -1,0 +1,527 @@
+{
+  "nodes": [
+    {
+      "id": "RB-001",
+      "type": "runbook",
+      "title": "High API Latency (p99 SLO Breach)",
+      "alerts": [
+        "APIHighP99Latency",
+        "CheckoutLatencySLOBurn"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-002",
+      "type": "runbook",
+      "title": "Elevated 5xx Error Rate",
+      "alerts": [
+        "Http5xxRateHigh",
+        "CheckoutErrorRatioHigh"
+      ],
+      "severity": "SEV1"
+    },
+    {
+      "id": "RB-003",
+      "type": "runbook",
+      "title": "Pod CrashLoopBackOff / OOMKilled",
+      "alerts": [
+        "KubePodCrashLooping",
+        "ContainerOOMKilled"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-004",
+      "type": "runbook",
+      "title": "PostgreSQL Connection Pool Exhaustion",
+      "alerts": [
+        "PostgresConnectionsHigh",
+        "PgBouncerWaitingClients"
+      ],
+      "severity": "SEV1"
+    },
+    {
+      "id": "RB-005",
+      "type": "runbook",
+      "title": "Redis Memory Pressure / Eviction Storm",
+      "alerts": [
+        "RedisMemoryHigh",
+        "RedisEvictionsHigh"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-006",
+      "type": "runbook",
+      "title": "Kafka Consumer Lag",
+      "alerts": [
+        "KafkaConsumerLagHigh",
+        "KafkaConsumerStalled"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-007",
+      "type": "runbook",
+      "title": "Kubernetes Node NotReady / Resource Exhaustion",
+      "alerts": [
+        "KubeNodeNotReady",
+        "NodeMemoryPressure",
+        "NodeCPUSaturation"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-008",
+      "type": "runbook",
+      "title": "Disk Space Exhaustion",
+      "alerts": [
+        "DiskUsageHigh",
+        "PredictDiskFull4h"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "RB-009",
+      "type": "runbook",
+      "title": "TLS Certificate Expiry / Handshake Failures",
+      "alerts": [
+        "CertExpiringSoon",
+        "TLSHandshakeErrors"
+      ],
+      "severity": "SEV1"
+    },
+    {
+      "id": "RB-010",
+      "type": "runbook",
+      "title": "Bad Deployment Detection and Rollback",
+      "alerts": [
+        "PostDeployErrorSpike",
+        "CanaryAnalysisFailed"
+      ],
+      "severity": "SEV2"
+    },
+    {
+      "id": "SOP-001",
+      "type": "sop",
+      "title": "Alert Triage and Severity Classification"
+    },
+    {
+      "id": "SOP-002",
+      "type": "sop",
+      "title": "Incident Declaration and Role Assignment"
+    },
+    {
+      "id": "SOP-003",
+      "type": "sop",
+      "title": "Escalation and On-Call Paging"
+    },
+    {
+      "id": "SOP-004",
+      "type": "sop",
+      "title": "Incident Communication and Status Updates"
+    },
+    {
+      "id": "SOP-005",
+      "type": "sop",
+      "title": "Rollback and Change Freeze"
+    },
+    {
+      "id": "SOP-006",
+      "type": "sop",
+      "title": "Diagnostic Evidence Collection"
+    },
+    {
+      "id": "SOP-007",
+      "type": "sop",
+      "title": "Blameless Postmortem and Follow-up"
+    },
+    {
+      "id": "SOP-008",
+      "type": "sop",
+      "title": "Shift Handoff"
+    },
+    {
+      "id": "SOP-009",
+      "type": "sop",
+      "title": "Safe Remediation and Approval Tiers"
+    },
+    {
+      "id": "SOP-010",
+      "type": "sop",
+      "title": "Alert Tuning and Noise Reduction"
+    }
+  ],
+  "edges": [
+    {
+      "source": "RB-004",
+      "relation": "may_cause",
+      "target": "RB-001"
+    },
+    {
+      "source": "RB-004",
+      "relation": "may_cause",
+      "target": "RB-002"
+    },
+    {
+      "source": "RB-004",
+      "relation": "may_cause",
+      "target": "RB-006"
+    },
+    {
+      "source": "RB-005",
+      "relation": "may_cause",
+      "target": "RB-004"
+    },
+    {
+      "source": "RB-005",
+      "relation": "may_cause",
+      "target": "RB-001"
+    },
+    {
+      "source": "RB-003",
+      "relation": "may_cause",
+      "target": "RB-006"
+    },
+    {
+      "source": "RB-003",
+      "relation": "may_cause",
+      "target": "RB-002"
+    },
+    {
+      "source": "RB-007",
+      "relation": "may_cause",
+      "target": "RB-003"
+    },
+    {
+      "source": "RB-008",
+      "relation": "may_cause",
+      "target": "RB-004"
+    },
+    {
+      "source": "RB-008",
+      "relation": "may_cause",
+      "target": "RB-007"
+    },
+    {
+      "source": "RB-009",
+      "relation": "may_cause",
+      "target": "RB-002"
+    },
+    {
+      "source": "RB-010",
+      "relation": "may_cause",
+      "target": "RB-003"
+    },
+    {
+      "source": "RB-010",
+      "relation": "may_cause",
+      "target": "RB-001"
+    },
+    {
+      "source": "RB-010",
+      "relation": "may_cause",
+      "target": "RB-002"
+    },
+    {
+      "source": "RB-001",
+      "relation": "may_cause",
+      "target": "RB-002"
+    },
+    {
+      "source": "RB-008",
+      "relation": "may_cause",
+      "target": "RB-006"
+    },
+    {
+      "source": "RB-001",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-001",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-001",
+      "relation": "follows",
+      "target": "SOP-004"
+    },
+    {
+      "source": "RB-001",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-001",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-003"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-004"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-005"
+    },
+    {
+      "source": "RB-002",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-003",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-003",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-003",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-003",
+      "relation": "follows",
+      "target": "SOP-005"
+    },
+    {
+      "source": "RB-004",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-004",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-004",
+      "relation": "follows",
+      "target": "SOP-003"
+    },
+    {
+      "source": "RB-004",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-004",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-005",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-005",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-005",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-005",
+      "relation": "follows",
+      "target": "SOP-010"
+    },
+    {
+      "source": "RB-006",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-006",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-006",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-006",
+      "relation": "follows",
+      "target": "SOP-008"
+    },
+    {
+      "source": "RB-007",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-007",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-007",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-007",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-008",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-008",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-008",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-008",
+      "relation": "follows",
+      "target": "SOP-010"
+    },
+    {
+      "source": "RB-009",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-009",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-009",
+      "relation": "follows",
+      "target": "SOP-003"
+    },
+    {
+      "source": "RB-009",
+      "relation": "follows",
+      "target": "SOP-004"
+    },
+    {
+      "source": "RB-009",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "RB-010",
+      "relation": "follows",
+      "target": "SOP-001"
+    },
+    {
+      "source": "RB-010",
+      "relation": "follows",
+      "target": "SOP-002"
+    },
+    {
+      "source": "RB-010",
+      "relation": "follows",
+      "target": "SOP-005"
+    },
+    {
+      "source": "RB-010",
+      "relation": "follows",
+      "target": "SOP-006"
+    },
+    {
+      "source": "RB-010",
+      "relation": "follows",
+      "target": "SOP-009"
+    },
+    {
+      "source": "SOP-001",
+      "relation": "leads_to",
+      "target": "SOP-002"
+    },
+    {
+      "source": "SOP-002",
+      "relation": "leads_to",
+      "target": "SOP-003"
+    },
+    {
+      "source": "SOP-002",
+      "relation": "leads_to",
+      "target": "SOP-004"
+    },
+    {
+      "source": "SOP-002",
+      "relation": "leads_to",
+      "target": "SOP-006"
+    },
+    {
+      "source": "SOP-002",
+      "relation": "leads_to",
+      "target": "SOP-007"
+    },
+    {
+      "source": "SOP-005",
+      "relation": "leads_to",
+      "target": "SOP-009"
+    },
+    {
+      "source": "SOP-007",
+      "relation": "leads_to",
+      "target": "SOP-010"
+    },
+    {
+      "source": "SOP-001",
+      "relation": "leads_to",
+      "target": "SOP-010"
+    },
+    {
+      "source": "SOP-002",
+      "relation": "leads_to",
+      "target": "SOP-008"
+    },
+    {
+      "source": "SOP-009",
+      "relation": "leads_to",
+      "target": "SOP-006"
+    },
+    {
+      "source": "SOP-005",
+      "relation": "leads_to",
+      "target": "SOP-006"
+    },
+    {
+      "source": "SOP-007",
+      "relation": "leads_to",
+      "target": "SOP-008"
+    }
+  ]
+}

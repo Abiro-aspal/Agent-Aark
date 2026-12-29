@@ -1,0 +1,537 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" style="background:#030813; font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Background Gradients -->
+    <radialGradient id="bgGlowLeft" cx="8%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#030813" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlowRight" cx="92%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#00FFA3" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#030813" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlowCenter" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#030813" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Card Fill Gradients -->
+    <linearGradient id="cardDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081424" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#040C17" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="innerCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2138" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#071321" stop-opacity="0.9" />
+    </linearGradient>
+
+    <linearGradient id="innerGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#063228" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#031A15" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="neonGlowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlowHeavy" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="markerCyan" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#00E5FF" />
+    </marker>
+    <marker id="markerGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M 0 1 L 11 6 L 0 11 z" fill="#00FFA3" />
+    </marker>
+  </defs>
+
+  <!-- ==================== BACKGROUND BASE & GLOWS ==================== -->
+  <rect x="0" y="0" width="3840" height="2160" fill="#030813" />
+  <rect x="0" y="0" width="3840" height="2160" fill="url(#bgGlowLeft)" />
+  <rect x="0" y="0" width="3840" height="2160" fill="url(#bgGlowRight)" />
+  <rect x="0" y="0" width="3840" height="2160" fill="url(#bgGlowCenter)" />
+
+  <!-- ==================== CYBER CIRCUIT ACCENTS (EDGES) ==================== -->
+  <!-- Left Circuit Tracks & Tech Circles -->
+  <g opacity="0.32" stroke="#00E5FF" stroke-width="2.5" fill="none">
+    <circle cx="160" cy="180" r="90" stroke-dasharray="10 8" />
+    <circle cx="160" cy="180" r="55" />
+    <circle cx="160" cy="180" r="8" fill="#00E5FF" />
+    <path d="M 250 180 L 360 180 L 400 220 L 400 480" />
+    <circle cx="400" cy="480" r="6" fill="#00E5FF" />
+    <path d="M 70 180 L 30 180 L 30 680 L 80 730 L 80 940" />
+    <circle cx="80" cy="940" r="6" fill="#00E5FF" />
+    <!-- Horizontal Stepped Tracks -->
+    <path d="M 20 1020 L 110 1020 L 140 990 L 210 990 L 240 1020 L 320 1020" />
+    <circle cx="320" cy="1020" r="6" fill="#00E5FF" />
+    <path d="M 20 1060 L 90 1060 L 130 1100 L 230 1100 L 260 1060 L 340 1060" />
+    <circle cx="340" cy="1060" r="6" fill="#00E5FF" />
+  </g>
+
+  <!-- Right Circuit Tracks -->
+  <g opacity="0.32" stroke="#00FFA3" stroke-width="2.5" fill="none">
+    <circle cx="3680" cy="220" r="80" stroke-dasharray="8 6" />
+    <circle cx="3680" cy="220" r="48" />
+    <circle cx="3680" cy="220" r="8" fill="#00FFA3" />
+    <path d="M 3600 220 L 3480 220 L 3440 260 L 3440 540" />
+    <circle cx="3440" cy="540" r="6" fill="#00FFA3" />
+    <!-- Pin connectors on right -->
+    <path d="M 3820 980 L 3720 980 L 3680 1020 L 3580 1020" />
+    <circle cx="3580" cy="1020" r="6" fill="#00FFA3" />
+    <path d="M 3820 1040 L 3740 1040 L 3700 1080 L 3610 1080" />
+    <circle cx="3610" cy="1080" r="6" fill="#00FFA3" />
+    <path d="M 3820 1100 L 3760 1100 L 3720 1140 L 3640 1140" />
+    <circle cx="3640" cy="1140" r="6" fill="#00FFA3" />
+  </g>
+
+  <!-- ==================== MAIN HEADER ==================== -->
+  <g transform="translate(1920, 110)">
+    <text x="0" y="0" font-size="64" font-weight="900" fill="#00E5FF" text-anchor="middle" letter-spacing="4" filter="url(#neonGlowCyan)">
+      Agent AARK: AI-POWERED SRE TRIAGE AGENT
+    </text>
+    <text x="0" y="44" font-size="22" font-weight="600" fill="#94A3B8" text-anchor="middle" letter-spacing="6">
+      AUTONOMOUS SRE INCIDENT TRIAGE &amp; RESOLUTION WORKFLOW ARCHITECTURE
+    </text>
+  </g>
+
+  <!-- ==================== LAYER 1: CLIENT / PRESENTATION LAYER ==================== -->
+  <g transform="translate(220, 200)">
+    <!-- Container Outline -->
+    <rect x="0" y="0" width="3400" height="390" rx="26" fill="url(#cardDarkGrad)" stroke="#00E5FF" stroke-width="2.5" filter="url(#cardShadow)" />
+    
+    <!-- Top Pill Badge -->
+    <rect x="1460" y="-22" width="480" height="44" rx="22" fill="#030813" stroke="#00E5FF" stroke-width="2" />
+    <text x="1700" y="8" font-size="22" font-weight="800" fill="#00E5FF" text-anchor="middle" letter-spacing="2">
+      CLIENT / PRESENTATION LAYER
+    </text>
+
+    <!-- Box 1: Next.js 15 Platform -->
+    <g transform="translate(50, 45)">
+      <rect x="0" y="0" width="390" height="300" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <g transform="translate(65, 95)">
+        <text x="0" y="70" font-size="72" font-weight="900" fill="#FFFFFF" letter-spacing="-2">N</text>
+        <path d="M 48 15 L 90 90" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
+        <text x="100" y="70" font-size="52" font-weight="800" fill="#FFFFFF">EXT</text>
+        <text x="215" y="70" font-size="34" font-weight="400" fill="#00E5FF">.JS</text>
+        <rect x="195" y="15" width="50" height="36" rx="6" fill="#00E5FF" />
+        <text x="220" y="40" font-size="20" font-weight="900" fill="#030813" text-anchor="middle">15</text>
+      </g>
+      <text x="195" y="240" font-size="18" font-weight="600" fill="#64748B" text-anchor="middle">React 19 SRE Operations Portal</text>
+    </g>
+
+    <!-- Box 2: SRE Incident Dashboard (Mini Chart) -->
+    <g transform="translate(480, 45)">
+      <rect x="0" y="0" width="900" height="300" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <text x="450" y="44" font-size="22" font-weight="800" fill="#E2E8F0" text-anchor="middle" letter-spacing="1">SRE INCIDENT DASHBOARD</text>
+      
+      <!-- Mini Chart Axis & Lines -->
+      <text x="60" y="90" font-size="16" fill="#64748B">200</text>
+      <text x="60" y="140" font-size="16" fill="#64748B">150</text>
+      <text x="60" y="190" font-size="16" fill="#64748B">100</text>
+      <text x="60" y="240" font-size="16" fill="#64748B">0</text>
+
+      <line x1="100" y1="80" x2="840" y2="80" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 4" />
+      <line x1="100" y1="130" x2="840" y2="130" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 4" />
+      <line x1="100" y1="180" x2="840" y2="180" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 4" />
+      <line x1="100" y1="240" x2="840" y2="240" stroke="#334155" stroke-width="2" />
+
+      <!-- Bar Chart Group -->
+      <g transform="translate(130, 240) scale(1, -1)">
+        <rect x="0" y="0" width="18" height="60" fill="#00FFA3" rx="4" />
+        <rect x="35" y="0" width="18" height="110" fill="#00E5FF" rx="4" />
+        <rect x="70" y="0" width="18" height="90" fill="#00FFA3" rx="4" />
+        <rect x="105" y="0" width="18" height="145" fill="#F59E0B" rx="4" />
+        <rect x="140" y="0" width="18" height="80" fill="#00FFA3" rx="4" />
+        <rect x="175" y="0" width="18" height="135" fill="#00E5FF" rx="4" />
+        <rect x="210" y="0" width="18" height="100" fill="#00FFA3" rx="4" />
+        <rect x="245" y="0" width="18" height="160" fill="#EF4444" rx="4" />
+        <rect x="280" y="0" width="18" height="95" fill="#00E5FF" rx="4" />
+        <rect x="315" y="0" width="18" height="120" fill="#00FFA3" rx="4" />
+        <rect x="350" y="0" width="18" height="85" fill="#00E5FF" rx="4" />
+        <rect x="385" y="0" width="18" height="150" fill="#F59E0B" rx="4" />
+        <rect x="420" y="0" width="18" height="70" fill="#00FFA3" rx="4" />
+        <rect x="455" y="0" width="18" height="165" fill="#00E5FF" rx="4" />
+        <rect x="490" y="0" width="18" height="90" fill="#00FFA3" rx="4" />
+        <rect x="525" y="0" width="18" height="110" fill="#00FFA3" rx="4" />
+        <rect x="560" y="0" width="18" height="135" fill="#00E5FF" rx="4" />
+        <rect x="595" y="0" width="18" height="80" fill="#00FFA3" rx="4" />
+        <rect x="630" y="0" width="18" height="105" fill="#00FFA3" rx="4" />
+      </g>
+      <!-- Trend line on chart -->
+      <path d="M 230 180 Q 380 90 500 130 T 780 110" fill="none" stroke="#F59E0B" stroke-width="2.5" />
+      <text x="450" y="272" font-size="16" fill="#64748B" text-anchor="middle">Incident Volume (High/Med/Low)</text>
+    </g>
+
+    <!-- Box 3: Interactive Remediation Checklist -->
+    <g transform="translate(1420, 45)">
+      <rect x="0" y="0" width="900" height="300" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <text x="450" y="44" font-size="22" font-weight="800" fill="#E2E8F0" text-anchor="middle" letter-spacing="1">INTERACTIVE REMEDIATION CHECKLIST</text>
+
+      <!-- Checklist Item 1 -->
+      <g transform="translate(70, 85)">
+        <rect x="0" y="0" width="36" height="36" rx="8" fill="#042F2E" stroke="#00FFA3" stroke-width="2" />
+        <path d="M 9 18 L 16 26 L 27 10" stroke="#00FFA3" stroke-width="3" fill="none" />
+        <rect x="65" y="10" width="570" height="16" rx="8" fill="#134E48" />
+        <rect x="65" y="10" width="490" height="16" rx="8" fill="#00FFA3" />
+        <text x="670" y="24" font-size="18" font-weight="700" fill="#00FFA3">100%</text>
+      </g>
+
+      <!-- Checklist Item 2 -->
+      <g transform="translate(70, 150)">
+        <rect x="0" y="0" width="36" height="36" rx="8" fill="#042F2E" stroke="#00FFA3" stroke-width="2" />
+        <path d="M 9 18 L 16 26 L 27 10" stroke="#00FFA3" stroke-width="3" fill="none" />
+        <rect x="65" y="10" width="570" height="16" rx="8" fill="#134E48" />
+        <rect x="65" y="10" width="380" height="16" rx="8" fill="#00FFA3" />
+        <text x="670" y="24" font-size="18" font-weight="700" fill="#00FFA3">75%</text>
+      </g>
+
+      <!-- Checklist Item 3 -->
+      <g transform="translate(70, 215)">
+        <rect x="0" y="0" width="36" height="36" rx="8" fill="#042F2E" stroke="#00FFA3" stroke-width="2" />
+        <path d="M 9 18 L 16 26 L 27 10" stroke="#00FFA3" stroke-width="3" fill="none" />
+        <rect x="65" y="10" width="570" height="16" rx="8" fill="#134E48" />
+        <rect x="65" y="10" width="230" height="16" rx="8" fill="#00FFA3" />
+        <text x="670" y="24" font-size="18" font-weight="700" fill="#00FFA3">40%</text>
+      </g>
+    </g>
+
+    <!-- Box 4: SRE Copilot Chat -->
+    <g transform="translate(2360, 45)">
+      <rect x="0" y="0" width="980" height="300" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <text x="490" y="44" font-size="22" font-weight="800" fill="#E2E8F0" text-anchor="middle" letter-spacing="1">SRE COPILOT CHAT</text>
+
+      <!-- Chat Bubble 1: Agent AARK -->
+      <g transform="translate(45, 75)">
+        <circle cx="22" cy="22" r="20" fill="#065F46" stroke="#00FFA3" stroke-width="1.5" />
+        <text x="22" y="29" font-size="18" fill="#FFFFFF" text-anchor="middle">🧠</text>
+        <rect x="55" y="0" width="460" height="54" rx="14" fill="#0C2538" stroke="#0284C7" stroke-width="1.5" />
+        <text x="75" y="25" font-size="16" font-weight="700" fill="#38BDF8">Agent AARK</text>
+        <text x="75" y="44" font-size="15" fill="#CBD5E1">Investigating CPU spike alert on host agent-lnx-01...</text>
+      </g>
+
+      <!-- Chat Bubble 2: SRE Engineer -->
+      <g transform="translate(425, 145)">
+        <rect x="0" y="0" width="450" height="54" rx="14" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.5" />
+        <text x="25" y="25" font-size="16" font-weight="700" fill="#93C5FD">SRE On-Call</text>
+        <text x="25" y="44" font-size="15" fill="#FFFFFF">Approved: Terminate rogue process PID 14820</text>
+        <circle cx="485" cy="25" r="20" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1.5" />
+        <text x="485" y="32" font-size="18" fill="#FFFFFF" text-anchor="middle">👨‍💻</text>
+      </g>
+
+      <!-- Chat Input Box -->
+      <g transform="translate(45, 220)">
+        <rect x="0" y="0" width="890" height="50" rx="12" fill="#060E1A" stroke="#1E293B" stroke-width="1.5" />
+        <text x="30" y="32" font-size="16" fill="#64748B">Type a message...</text>
+        <circle cx="855" cy="25" r="16" fill="#00E5FF" />
+        <path d="M 848 25 L 860 20 L 860 30 Z" fill="#030813" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== WORKFLOW CONNECTOR 1 (INCIDENT DATA) ==================== -->
+  <g transform="translate(460, 590)">
+    <line x1="0" y1="0" x2="0" y2="90" stroke="#00E5FF" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#markerCyan)" />
+    <!-- Step Badge 1 -->
+    <circle cx="0" cy="45" r="24" fill="#030813" stroke="#00E5FF" stroke-width="2.5" />
+    <text x="0" y="53" font-size="20" font-weight="900" fill="#00E5FF" text-anchor="middle">1</text>
+    <rect x="35" y="25" width="220" height="38" rx="8" fill="#081424" stroke="#0284C7" stroke-width="1.5" />
+    <text x="145" y="50" font-size="18" font-weight="700" fill="#38BDF8" text-anchor="middle">Incident Data</text>
+  </g>
+
+  <!-- ==================== LAYER 2: SECURITY PERIMETER & INPUT CLASSIFICATION ==================== -->
+  <g transform="translate(220, 690)">
+    <rect x="0" y="0" width="3400" height="210" rx="24" fill="url(#cardDarkGrad)" stroke="#00E5FF" stroke-width="2.5" filter="url(#cardShadow)" />
+    
+    <rect x="1360" y="-22" width="680" height="44" rx="22" fill="#030813" stroke="#00E5FF" stroke-width="2" />
+    <text x="1700" y="8" font-size="21" font-weight="800" fill="#00E5FF" text-anchor="middle" letter-spacing="2">
+      SECURITY PERIMETER &amp; INPUT CLASSIFICATION LAYER
+    </text>
+
+    <!-- Block 1: SRE PERIMETER GUARDRAILS -->
+    <g transform="translate(60, 45)">
+      <rect x="0" y="0" width="980" height="125" rx="16" fill="url(#innerCardGrad)" stroke="#0284C7" stroke-width="2" />
+      <g transform="translate(45, 30)">
+        <!-- Shield Icon -->
+        <path d="M 30 5 L 55 18 C 55 45 30 65 30 65 C 30 65 5 45 5 18 Z" fill="#0369A1" stroke="#00E5FF" stroke-width="2.5" />
+        <path d="M 20 32 L 27 40 L 42 22" stroke="#FFFFFF" stroke-width="3" fill="none" />
+      </g>
+      <text x="130" y="60" font-size="26" font-weight="900" fill="#FFFFFF">SRE PERIMETER GUARDRAILS</text>
+      <text x="130" y="95" font-size="18" fill="#94A3B8">Safety guardrail: rejects prompt injection, jailbreaks &amp; adversarial payloads</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 inside Security layer -->
+    <path d="M 1070 108 L 1150 108" stroke="#00E5FF" stroke-width="3" marker-end="url(#markerCyan)" />
+
+    <!-- Block 2: Regex Heuristic Injection Detector -->
+    <g transform="translate(1180, 45)">
+      <rect x="0" y="0" width="980" height="125" rx="16" fill="url(#innerCardGrad)" stroke="#0284C7" stroke-width="2" />
+      <g transform="translate(45, 28)">
+        <circle cx="35" cy="35" r="30" fill="#0369A1" stroke="#00E5FF" stroke-width="2" />
+        <text x="35" y="44" font-size="26" fill="#FFFFFF" text-anchor="middle">🔍</text>
+      </g>
+      <text x="130" y="60" font-size="25" font-weight="900" fill="#FFFFFF">REGEX HEURISTIC INJECTION DETECTOR</text>
+      <text x="130" y="95" font-size="18" fill="#94A3B8">High-speed regex screening for unauthorized shell escapes &amp; dangerous syntax</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 inside Security layer -->
+    <path d="M 2190 108 L 2270 108" stroke="#00E5FF" stroke-width="3" marker-end="url(#markerCyan)" />
+
+    <!-- Block 3: Diagnostic Filter -->
+    <g transform="translate(2300, 45)">
+      <rect x="0" y="0" width="1040" height="125" rx="16" fill="url(#innerCardGrad)" stroke="#00FFA3" stroke-width="2" />
+      <g transform="translate(45, 28)">
+        <circle cx="35" cy="35" r="30" fill="#065F46" stroke="#00FFA3" stroke-width="2" />
+        <text x="35" y="44" font-size="26" fill="#FFFFFF" text-anchor="middle">⚡</text>
+      </g>
+      <text x="130" y="60" font-size="26" font-weight="900" fill="#00FFA3">DIAGNOSTIC FILTER</text>
+      <text x="130" y="95" font-size="18" fill="#94A3B8">Validates error codes, stacktraces, service metadata &amp; triage schema</text>
+    </g>
+  </g>
+
+  <!-- ==================== WORKFLOW CONNECTOR 2 (VALIDATED REQUESTS) ==================== -->
+  <!-- Left arrow to Glowing Hexagon -->
+  <g transform="translate(460, 900)">
+    <line x1="0" y1="0" x2="0" y2="120" stroke="#00E5FF" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#markerCyan)" />
+  </g>
+
+  <!-- Center Arrow with Workflow Badge 2 -->
+  <g transform="translate(1920, 900)">
+    <line x1="0" y1="0" x2="0" y2="120" stroke="#00FFA3" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#markerGreen)" />
+    <!-- Step Badge 2 -->
+    <circle cx="0" cy="55" r="26" fill="#030813" stroke="#00FFA3" stroke-width="2.5" />
+    <text x="0" y="64" font-size="22" font-weight="900" fill="#00FFA3" text-anchor="middle">2</text>
+    <rect x="40" y="35" width="260" height="40" rx="8" fill="#081424" stroke="#00FFA3" stroke-width="1.5" />
+    <text x="170" y="61" font-size="19" font-weight="700" fill="#00FFA3" text-anchor="middle">Validated Requests</text>
+  </g>
+
+  <!-- ==================== LAYER 3: INTELLIGENCE & REASONING CORE + ENTERPRISE KB ==================== -->
+  <!-- Intelligence & Reasoning Core (Main Box) -->
+  <g transform="translate(220, 1030)">
+    <rect x="0" y="0" width="2500" height="660" rx="26" fill="url(#cardDarkGrad)" stroke="#00E5FF" stroke-width="3" filter="url(#cardShadow)" />
+    
+    <rect x="1010" y="-22" width="480" height="44" rx="22" fill="#030813" stroke="#00E5FF" stroke-width="2" />
+    <text x="1250" y="8" font-size="22" font-weight="800" fill="#00E5FF" text-anchor="middle" letter-spacing="2">
+      INTELLIGENCE &amp; REASONING CORE
+    </text>
+
+    <!-- Glowing Hexagon Brain Emblem (AWS Strands Orchestrator) -->
+    <g transform="translate(90, 190)">
+      <polygon points="120,0 240,65 240,205 120,270 0,205 0,65" fill="#08192D" stroke="#00E5FF" stroke-width="4.5" filter="url(#neonGlowHeavy)" />
+      <polygon points="120,22 215,75 215,195 120,248 25,195 25,75" fill="#051222" stroke="#00FFA3" stroke-width="2" />
+      <!-- Brain Icon Center -->
+      <text x="120" y="165" font-size="95" text-anchor="middle">🧠</text>
+      <text x="120" y="325" font-size="22" font-weight="900" fill="#00E5FF" text-anchor="middle" letter-spacing="1">AWS STRANDS</text>
+      <text x="120" y="355" font-size="18" font-weight="700" fill="#94A3B8" text-anchor="middle">ORCHESTRATOR</text>
+    </g>
+
+    <!-- Top Center Model Block: NVIDIA Nemotron-3 Ultra 550B -->
+    <g transform="translate(420, 65)">
+      <rect x="0" y="0" width="2000" height="235" rx="20" fill="url(#innerCardGrad)" stroke="#00FFA3" stroke-width="2.5" />
+      <g transform="translate(50, 40)">
+        <!-- Green AI Spiral Emblem -->
+        <circle cx="50" cy="50" r="48" fill="#052E2B" stroke="#00FFA3" stroke-width="2.5" />
+        <!-- OpenAI / Spiral Tech Glyph -->
+        <g stroke="#00FFA3" stroke-width="3.5" fill="none" transform="translate(26, 26)">
+          <path d="M 24 5 C 38 5 45 15 45 24 C 45 35 35 43 24 43 C 13 43 5 35 5 24 C 5 12 15 5 24 5 Z" />
+          <path d="M 24 15 C 30 15 34 20 34 24 C 34 29 29 33 24 33 C 19 33 14 29 14 24 Z" />
+        </g>
+        
+        <text x="130" y="48" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="1">NVIDIA NEMOTRON-3 ULTRA 550B</text>
+        <text x="130" y="90" font-size="22" font-weight="700" fill="#00FFA3">Ultra-Scale Autonomous SRE Multi-Step Reasoning Engine</text>
+      </g>
+      <text x="180" y="180" font-size="20" fill="#CBD5E1">
+        • Autonomous Plan Decomposition  • Root-Cause Correlation  • Real-Time SRE Safety &amp; Guardrail Enforcement
+      </text>
+    </g>
+
+    <!-- Bottom Left Block: RAG Grounding -->
+    <g transform="translate(420, 360)">
+      <rect x="0" y="0" width="950" height="235" rx="18" fill="url(#innerCardGrad)" stroke="#0284C7" stroke-width="2" />
+      <text x="50" y="55" font-size="26" font-weight="800" fill="#38BDF8">RAG GROUNDING</text>
+      <text x="50" y="105" font-size="20" fill="#CBD5E1">• Embedding Model: nvidia/nemotron-3-embed-1b</text>
+      <text x="50" y="145" font-size="20" fill="#CBD5E1">• Generates 2048-dim dense semantic embeddings</text>
+      <text x="50" y="185" font-size="20" fill="#CBD5E1">• Reciprocal Rank Fusion (RRF) hybrid retrieval</text>
+    </g>
+
+    <!-- Bottom Right Block: Local Heuristic Rule-Based Fallback Engine -->
+    <g transform="translate(1470, 360)">
+      <rect x="0" y="0" width="950" height="235" rx="18" fill="url(#innerCardGrad)" stroke="#0284C7" stroke-width="2" />
+      <text x="50" y="55" font-size="26" font-weight="800" fill="#38BDF8">LOCAL HEURISTIC RULE-BASED FALLBACK ENGINE</text>
+      <text x="50" y="105" font-size="20" fill="#CBD5E1">• Deterministic regex symptom &amp; alert triage mapper</text>
+      <text x="50" y="145" font-size="20" fill="#CBD5E1">• Zero-latency fallback when LLM API unavailable</text>
+      <text x="50" y="185" font-size="20" fill="#CBD5E1">• Guarantees 99.99% continuous triage availability</text>
+    </g>
+
+    <!-- Internal Connector Arrows between Nemotron, RAG, and Fallback -->
+    <!-- Down Arrow: Nemotron -> RAG -->
+    <path d="M 850 305 L 850 350" stroke="#00E5FF" stroke-width="3.5" marker-end="url(#markerCyan)" />
+    <!-- Up Arrow: RAG -> Nemotron -->
+    <path d="M 950 350 L 950 305" stroke="#00FFA3" stroke-width="3.5" marker-end="url(#markerGreen)" />
+
+    <!-- Bi-directional Horizontal Arrows between RAG & Fallback -->
+    <path d="M 1375 460 L 1460 460" stroke="#00E5FF" stroke-width="3" marker-end="url(#markerCyan)" />
+    <path d="M 1460 495 L 1375 495" stroke="#00FFA3" stroke-width="3" marker-end="url(#markerGreen)" />
+
+    <!-- Up Arrow: Fallback -> Nemotron -->
+    <path d="M 1940 350 L 1940 305" stroke="#00FFA3" stroke-width="3.5" marker-end="url(#markerGreen)" />
+  </g>
+
+  <!-- ==================== ENTERPRISE KNOWLEDGE BASE (RIGHT BOX) ==================== -->
+  <g transform="translate(2820, 1030)">
+    <rect x="0" y="0" width="800" height="660" rx="26" fill="url(#cardDarkGrad)" stroke="#00E5FF" stroke-width="3" filter="url(#cardShadow)" />
+    
+    <rect x="180" y="-22" width="440" height="44" rx="22" fill="#030813" stroke="#00E5FF" stroke-width="2" />
+    <text x="400" y="8" font-size="22" font-weight="800" fill="#00E5FF" text-anchor="middle" letter-spacing="2">
+      ENTERPRISE KNOWLEDGE BASE
+    </text>
+
+    <!-- Database Cylinder 1: SOP RUNBOOKS -->
+    <g transform="translate(70, 75)">
+      <rect x="0" y="0" width="660" height="150" rx="20" fill="#0A1E33" stroke="#00E5FF" stroke-width="2" />
+      <!-- Stylized Database Cylinder -->
+      <g transform="translate(40, 22)">
+        <ellipse cx="40" cy="22" rx="40" ry="15" fill="#0284C7" stroke="#00E5FF" stroke-width="2.5" />
+        <path d="M 0 22 L 0 78 A 40 15 0 0 0 80 78 L 80 22" fill="#0369A1" stroke="#00E5FF" stroke-width="2.5" />
+        <ellipse cx="40" cy="50" rx="40" ry="14" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4 4" />
+      </g>
+      <text x="160" y="65" font-size="28" font-weight="900" fill="#FFFFFF">SOP RUNBOOKS</text>
+      <text x="160" y="105" font-size="19" fill="#38BDF8">table: sre_knowledge_chunks (pgvector)</text>
+      <text x="160" y="135" font-size="17" fill="#94A3B8">K8s, Postgres, Redis, AWS EC2 Runbooks</text>
+    </g>
+
+    <!-- Database Cylinder 2: ESCALATION MATRIX -->
+    <g transform="translate(70, 265)">
+      <rect x="0" y="0" width="660" height="150" rx="20" fill="#0A1E33" stroke="#00E5FF" stroke-width="2" />
+      <g transform="translate(40, 22)">
+        <ellipse cx="40" cy="22" rx="40" ry="15" fill="#0284C7" stroke="#00E5FF" stroke-width="2.5" />
+        <path d="M 0 22 L 0 78 A 40 15 0 0 0 80 78 L 80 22" fill="#0369A1" stroke="#00E5FF" stroke-width="2.5" />
+        <ellipse cx="40" cy="50" rx="40" ry="14" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4 4" />
+      </g>
+      <text x="160" y="65" font-size="28" font-weight="900" fill="#FFFFFF">ESCALATION MATRIX</text>
+      <text x="160" y="105" font-size="19" fill="#38BDF8">table: sre_knowledge_documents</text>
+      <text x="160" y="135" font-size="17" fill="#94A3B8">SLA tiers, On-Call rosters &amp; L2 routing</text>
+    </g>
+
+    <!-- Live Vector Index Stats -->
+    <g transform="translate(70, 455)">
+      <rect x="0" y="0" width="660" height="150" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <text x="330" y="50" font-size="22" font-weight="800" fill="#00FFA3" text-anchor="middle">2,048-DIM DENSE VECTOR INDEX</text>
+      <text x="330" y="90" font-size="18" fill="#CBD5E1" text-anchor="middle">Cosine Distance Indexing on Supabase PostgreSQL</text>
+      <text x="330" y="125" font-size="17" fill="#64748B" text-anchor="middle">Instant hybrid search retrieval &lt; 35ms</text>
+    </g>
+  </g>
+
+  <!-- ==================== WORKFLOW STEP 3: KNOWLEDGE RETRIEVAL & ACTION EXECUTION ==================== -->
+  <g transform="translate(2725, 1260)">
+    <!-- Top Arrow: Knowledge Retrieval (Right) -->
+    <path d="M 0 0 L 85 0" stroke="#00E5FF" stroke-width="4" marker-end="url(#markerCyan)" />
+    <!-- Step Badge 3 -->
+    <circle cx="42" cy="-35" r="24" fill="#030813" stroke="#00E5FF" stroke-width="2.5" />
+    <text x="42" y="-27" font-size="20" font-weight="900" fill="#00E5FF" text-anchor="middle">3</text>
+    <text x="42" y="-68" font-size="18" font-weight="700" fill="#38BDF8" text-anchor="middle">Knowledge Retrieval</text>
+
+    <!-- Bottom Arrow: Action Execution (Left) -->
+    <path d="M 85 90 L 0 90" stroke="#00FFA3" stroke-width="4" marker-end="url(#markerGreen)" />
+    <text x="42" y="135" font-size="18" font-weight="700" fill="#00FFA3" text-anchor="middle">Action Execution</text>
+  </g>
+
+  <!-- ==================== WORKFLOW CONNECTOR 4 (REASONING & PLAN GENERATION) ==================== -->
+  <g transform="translate(1920, 1695)">
+    <line x1="0" y1="0" x2="0" y2="100" stroke="#00E5FF" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#markerCyan)" />
+    <!-- Step Badge 4 -->
+    <circle cx="0" cy="50" r="26" fill="#030813" stroke="#00E5FF" stroke-width="2.5" />
+    <text x="0" y="59" font-size="22" font-weight="900" fill="#00E5FF" text-anchor="middle">4</text>
+    <rect x="40" y="30" width="360" height="40" rx="8" fill="#081424" stroke="#00E5FF" stroke-width="1.5" />
+    <text x="220" y="56" font-size="19" font-weight="700" fill="#38BDF8" text-anchor="middle">Reasoning &amp; Plan Generation</text>
+  </g>
+
+  <!-- ==================== LAYER 4: INTEGRATION LAYER ==================== -->
+  <g transform="translate(220, 1800)">
+    <rect x="0" y="0" width="3400" height="280" rx="26" fill="url(#cardDarkGrad)" stroke="#00E5FF" stroke-width="2.5" filter="url(#cardShadow)" />
+    
+    <!-- Top Pill Badge -->
+    <rect x="1500" y="-22" width="400" height="44" rx="22" fill="#030813" stroke="#00E5FF" stroke-width="2" />
+    <text x="1700" y="8" font-size="21" font-weight="800" fill="#00E5FF" text-anchor="middle" letter-spacing="2">
+      INTEGRATION LAYER
+    </text>
+
+    <!-- Puzzle silhouettes background left -->
+    <g opacity="0.12" stroke="#00E5FF" stroke-width="2" fill="none">
+      <path d="M 60 70 L 140 70 C 140 50 160 50 160 70 L 240 70 L 240 150 C 260 150 260 170 240 170 L 240 240 L 160 240 C 160 220 140 220 140 240 L 60 240 Z" />
+      <path d="M 240 70 L 320 70 C 320 50 340 50 340 70 L 420 70 L 420 150 C 440 150 440 170 420 170 L 420 240 L 340 240 L 240 240 Z" />
+    </g>
+
+    <!-- Puzzle silhouettes background right -->
+    <g opacity="0.12" stroke="#00FFA3" stroke-width="2" fill="none">
+      <path d="M 3100 70 L 3180 70 C 3180 50 3200 50 3200 70 L 3280 70 L 3280 150 C 3300 150 3300 170 3280 170 L 3280 240 L 3200 240 C 3200 220 3180 220 3180 240 L 3100 240 Z" />
+      <path d="M 3280 70 L 3340 70 L 3340 240 L 3280 240 Z" />
+    </g>
+
+    <!-- Box 1: JIRA ticket system -->
+    <g transform="translate(60, 45)">
+      <rect x="0" y="0" width="1020" height="195" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <g transform="translate(45, 30)">
+        <!-- Jira Logo -->
+        <g transform="translate(0, 10)">
+          <path d="M 25 0 C 38 12 38 32 25 45 L 45 45 C 58 32 58 12 45 0 Z" fill="#2684FF" />
+          <path d="M 12 12 C 25 25 25 45 12 58 L 32 58 C 45 45 45 25 32 12 Z" fill="#0052CC" />
+        </g>
+        <text x="80" y="44" font-size="44" font-weight="900" fill="#FFFFFF">JIRA</text>
+        <text x="80" y="80" font-size="24" font-weight="600" fill="#93C5FD">ticket system</text>
+      </g>
+      <text x="45" y="160" font-size="18" fill="#94A3B8">• Incident auto-filing, issue tracking sync &amp; backlog linking</text>
+    </g>
+
+    <!-- Box 2: servicenow ITSM (Center Highlighted) -->
+    <g transform="translate(1140, 45)">
+      <rect x="0" y="0" width="1120" height="195" rx="20" fill="url(#innerGreenGrad)" stroke="#00FFA3" stroke-width="2.5" />
+      <g transform="translate(45, 30)">
+        <!-- ServiceNow Logo Symbol -->
+        <circle cx="35" cy="35" r="28" fill="#047857" stroke="#00FFA3" stroke-width="2" />
+        <text x="35" y="44" font-size="28" fill="#FFFFFF" text-anchor="middle">⚙️</text>
+        <text x="85" y="44" font-size="42" font-weight="900" fill="#FFFFFF">servicenow</text>
+        <rect x="335" y="14" width="165" height="36" rx="8" fill="#065F46" stroke="#00FFA3" stroke-width="1.5" />
+        <text x="417" y="39" font-size="19" font-weight="800" fill="#00FFA3" text-anchor="middle">dev336990</text>
+        <text x="85" y="80" font-size="24" font-weight="600" fill="#00FFA3">ITSM</text>
+      </g>
+      <text x="45" y="160" font-size="18" fill="#E2E8F0">• State transition: New (1) ➔ In Progress (2) ➔ Resolved (6) with verified work notes</text>
+    </g>
+
+    <!-- Box 3: PAGERDUTY incident response -->
+    <g transform="translate(2320, 45)">
+      <rect x="0" y="0" width="1020" height="195" rx="20" fill="url(#innerCardGrad)" stroke="#1E3A5F" stroke-width="2" />
+      <g transform="translate(45, 30)">
+        <!-- PagerDuty Symbol -->
+        <circle cx="35" cy="35" r="28" fill="#14532D" stroke="#00FFA3" stroke-width="2" />
+        <text x="35" y="44" font-size="28" fill="#FFFFFF" text-anchor="middle">📟</text>
+        <text x="85" y="44" font-size="42" font-weight="900" fill="#00FFA3">PAGERDUTY</text>
+        <text x="85" y="80" font-size="24" font-weight="600" fill="#86EFAC">incident response</text>
+      </g>
+      <text x="45" y="160" font-size="18" fill="#94A3B8">• Dispatches real-time resolution notifications &amp; on-call alerts via AWS SNS</text>
+    </g>
+  </g>
+
+  <!-- ==================== WORKFLOW STEP 5 (INCIDENT RESOLVED BADGE) ==================== -->
+  <g transform="translate(2220, 1820)">
+    <circle cx="0" cy="0" r="24" fill="#030813" stroke="#00FFA3" stroke-width="2.5" />
+    <text x="0" y="8" font-size="20" font-weight="900" fill="#00FFA3" text-anchor="middle">5</text>
+    <rect x="35" y="-18" width="280" height="36" rx="8" fill="#063228" stroke="#00FFA3" stroke-width="1.5" />
+    <text x="175" y="7" font-size="17" font-weight="800" fill="#00FFA3" text-anchor="middle">Incident Marked Resolved (State 6)</text>
+  </g>
+</svg>
+

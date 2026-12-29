@@ -1,0 +1,454 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" style="background:#F8FAFC; font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+
+    <linearGradient id="orchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <linearGradient id="ragGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+
+    <linearGradient id="nvidiaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803D" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+
+    <linearGradient id="snGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <linearGradient id="outGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#7E22CE" />
+    </linearGradient>
+
+    <linearGradient id="secGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="shadowCard" x="-5%" y="-5%" width="115%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+
+    <filter id="shadowHighlight" x="-5%" y="-5%" width="115%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#6366F1" flood-opacity="0.22" />
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="arrowUser" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284C7" />
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#16A34A" />
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#EA580C" />
+    </marker>
+    <marker id="arrowMagenta" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#9333EA" />
+    </marker>
+  </defs>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <rect x="40" y="30" width="1840" height="90" rx="16" fill="url(#headerGrad)" />
+  <text x="75" y="72" font-size="28" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">Agent Nivi - AI-Powered L1 SRE Triage Architecture</text>
+  <text x="75" y="98" font-size="16" font-weight="400" fill="#94A3B8">Autonomous Multi-Agent Incident Investigation, RAG Knowledge Retrieval &amp; ServiceNow ITSM Hub</text>
+
+  <!-- Tech Badges in Header -->
+  <g transform="translate(1120, 52)">
+    <rect x="0" y="0" width="150" height="34" rx="17" fill="#312E81" stroke="#4F46E5" stroke-width="1.5" />
+    <text x="75" y="22" font-size="13" font-weight="600" fill="#E0E7FF" text-anchor="middle">AWS Strands Agent</text>
+
+    <rect x="162" y="0" width="190" height="34" rx="17" fill="#14532D" stroke="#22C55E" stroke-width="1.5" />
+    <text x="257" y="22" font-size="13" font-weight="600" fill="#DCFCE7" text-anchor="middle">NVIDIA Nemotron LLM</text>
+
+    <rect x="364" y="0" width="170" height="34" rx="17" fill="#0C4A6E" stroke="#0EA5E9" stroke-width="1.5" />
+    <text x="449" y="22" font-size="13" font-weight="600" fill="#E0F2FE" text-anchor="middle">Supabase pgvector</text>
+
+    <rect x="546" y="0" width="140" height="34" rx="17" fill="#14532D" stroke="#10B981" stroke-width="1.5" />
+    <text x="616" y="22" font-size="13" font-weight="600" fill="#D1FAE5" text-anchor="middle">ServiceNow Dev</text>
+  </g>
+
+  <!-- ==================== COLUMN CONTAINERS (BACKGROUNDS) ==================== -->
+  <!-- Col 1: User & Ingestion Layer -->
+  <rect x="40" y="145" width="340" height="745" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#shadowCard)" />
+  <rect x="40" y="145" width="340" height="50" rx="20" fill="#EFF6FF" />
+  <rect x="40" y="175" width="340" height="20" fill="#EFF6FF" />
+  <text x="60" y="177" font-size="17" font-weight="700" fill="#1E3A8A">1. USER &amp; INGESTION LAYER</text>
+
+  <!-- Col 2: Orchestrator Layer (Center Emphasized) -->
+  <rect x="410" y="145" width="370" height="745" rx="20" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="3" filter="url(#shadowHighlight)" />
+  <rect x="410" y="145" width="370" height="50" rx="20" fill="#F5F3FF" />
+  <rect x="410" y="175" width="370" height="20" fill="#F5F3FF" />
+  <text x="430" y="177" font-size="17" font-weight="700" fill="#5B21B6">2. ORCHESTRATOR AGENT (CORE)</text>
+
+  <!-- Col 3: Sub-Agents & Knowledge Infrastructure -->
+  <rect x="810" y="145" width="700" height="745" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#shadowCard)" />
+  <rect x="810" y="145" width="700" height="50" rx="20" fill="#F0FDF4" />
+  <rect x="810" y="175" width="700" height="20" fill="#F0FDF4" />
+  <text x="830" y="177" font-size="17" font-weight="700" fill="#14532D">3. SUB-AGENTS &amp; KNOWLEDGE INFRASTRUCTURE</text>
+
+  <!-- Col 4: Output Layer -->
+  <rect x="1540" y="145" width="340" height="745" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#shadowCard)" />
+  <rect x="1540" y="145" width="340" height="50" rx="20" fill="#FAF5FF" />
+  <rect x="1540" y="175" width="340" height="20" fill="#FAF5FF" />
+  <text x="1560" y="177" font-size="17" font-weight="700" fill="#6B21A8">4. OUTPUT &amp; SRE FEEDBACK</text>
+
+  <!-- ==================== SECURITY SHIELD / SECRETS MANAGER ==================== -->
+  <g transform="translate(1080, 205)">
+    <rect x="0" y="0" width="410" height="66" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" />
+    <circle cx="34" cy="33" r="20" fill="url(#secGrad)" />
+    <!-- Shield Icon -->
+    <path d="M 34 20 L 44 24 C 44 33 39 39 34 43 C 29 39 24 33 24 24 Z" fill="#FFFFFF" />
+    <text x="66" y="27" font-size="15" font-weight="700" fill="#9A3412">API Keys &amp; Secrets Manager</text>
+    <text x="66" y="47" font-size="12" font-weight="500" fill="#C2410C">Loaded via .env.local (Server-Side Only, Zero Client Exposure)</text>
+    <text x="66" y="60" font-size="11" font-weight="400" fill="#64748B">NVIDIA_API_KEY | SUPABASE_KEY | SERVICENOW_*</text>
+  </g>
+
+  <!-- ==================== LAYER 1: USER & INGESTION COMPONENTS ==================== -->
+  <!-- SRE Engineer Card -->
+  <g transform="translate(60, 215)">
+    <rect x="0" y="0" width="300" height="135" rx="14" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="url(#userGrad)" />
+    <rect x="0" y="24" width="300" height="14" fill="url(#userGrad)" />
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#FFFFFF">👨‍💻 SRE / L1 Incident Responder</text>
+    <text x="20" y="65" font-size="13" font-weight="600" fill="#1E293B">• Pastes error stacktraces &amp; pod logs</text>
+    <text x="20" y="88" font-size="13" font-weight="600" fill="#1E293B">• Submits natural language queries</text>
+    <text x="20" y="111" font-size="13" font-weight="600" fill="#1E293B">• Triggers autonomous triage workflows</text>
+  </g>
+
+  <!-- Next.js Chat UI & Dashboard -->
+  <g transform="translate(60, 385)">
+    <rect x="0" y="0" width="300" height="175" rx="14" fill="#F8FAFC" stroke="#60A5FA" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="#1E40AF" />
+    <rect x="0" y="24" width="300" height="14" fill="#1E40AF" />
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#FFFFFF">🖥️ Next.js Web Chat UI</text>
+    <text x="20" y="65" font-size="13" font-weight="600" fill="#0F172A">Frontend Presentation Interface</text>
+    <text x="20" y="88" font-size="12" font-weight="400" fill="#475569">• React 19 Interactive Streaming UI</text>
+    <text x="20" y="108" font-size="12" font-weight="400" fill="#475569">• Triage Runbook View &amp; Logs Inspector</text>
+    <text x="20" y="128" font-size="12" font-weight="400" fill="#475569">• ServiceNow Dashboard &amp; User Task View</text>
+    <text x="20" y="148" font-size="12" font-weight="400" fill="#475569">• Real-time Live Triage Progress Steps</text>
+  </g>
+
+  <!-- ITSM Hub Simulator Card -->
+  <g transform="translate(60, 595)">
+    <rect x="0" y="0" width="300" height="155" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="#334155" />
+    <rect x="0" y="24" width="300" height="14" fill="#334155" />
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#FFFFFF">⚙️ ITSM Simulator &amp; Hub</text>
+    <text x="20" y="65" font-size="13" font-weight="600" fill="#0F172A">Synthetic Incident Generator</text>
+    <text x="20" y="88" font-size="12" font-weight="400" fill="#475569">• Generates realistic P1-P4 Incidents</text>
+    <text x="20" y="108" font-size="12" font-weight="400" fill="#475569">• Creates synthetic RITMs &amp; SCTASKs</text>
+    <text x="20" y="128" font-size="12" font-weight="400" fill="#475569">• Simulates real-time telemetry alerts</text>
+  </g>
+
+  <!-- ==================== LAYER 2: ORCHESTRATOR AGENT (AWS STRANDS) ==================== -->
+  <g transform="translate(425, 215)">
+    <!-- Main Card Body -->
+    <rect x="0" y="0" width="340" height="535" rx="16" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.5" />
+    
+    <!-- Top Header -->
+    <rect x="0" y="0" width="340" height="70" rx="16" fill="url(#orchGrad)" />
+    <rect x="0" y="50" width="340" height="20" fill="url(#orchGrad)" />
+    <text x="20" y="34" font-size="18" font-weight="800" fill="#FFFFFF">🧠 Orchestrator Agent</text>
+    <text x="20" y="56" font-size="13" font-weight="600" fill="#E9D5FF">AWS Strands Framework Engine</text>
+
+    <!-- Subsections inside Orchestrator -->
+    <g transform="translate(18, 90)">
+      <rect x="0" y="0" width="304" height="88" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+      <text x="14" y="24" font-size="14" font-weight="700" fill="#4C1D95">1. Request Planning &amp; Intake</text>
+      <text x="14" y="46" font-size="12" font-weight="400" fill="#6B21A8">• Deconstructs error payloads &amp; tickets</text>
+      <text x="14" y="66" font-size="12" font-weight="400" fill="#6B21A8">• Determines required diagnostic tools</text>
+    </g>
+
+    <g transform="translate(18, 192)">
+      <rect x="0" y="0" width="304" height="100" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+      <text x="14" y="24" font-size="14" font-weight="700" fill="#4C1D95">2. Dynamic Sub-Agent Dispatcher</text>
+      <text x="14" y="46" font-size="12" font-weight="400" fill="#6B21A8">• Triggers RAG Retrieval for SRE runbooks</text>
+      <text x="14" y="66" font-size="12" font-weight="400" fill="#6B21A8">• Invokes ServiceNow Agent for ticket state</text>
+      <text x="14" y="86" font-size="12" font-weight="400" fill="#6B21A8">• Calls Triage Agent for log analysis</text>
+    </g>
+
+    <g transform="translate(18, 306)">
+      <rect x="0" y="0" width="304" height="88" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+      <text x="14" y="24" font-size="14" font-weight="700" fill="#4C1D95">3. Multi-Turn Context Aggregator</text>
+      <text x="14" y="46" font-size="12" font-weight="400" fill="#6B21A8">• Combines runbook chunks + logs + ticket data</text>
+      <text x="14" y="66" font-size="12" font-weight="400" fill="#6B21A8">• Constructs augmented prompt for Nemotron</text>
+    </g>
+
+    <g transform="translate(18, 408)">
+      <rect x="0" y="0" width="304" height="98" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+      <text x="14" y="24" font-size="14" font-weight="700" fill="#4C1D95">4. Synthesis &amp; Action Merger</text>
+      <text x="14" y="46" font-size="12" font-weight="400" fill="#6B21A8">• Compiles actionable SRE resolution guide</text>
+      <text x="14" y="66" font-size="12" font-weight="400" fill="#6B21A8">• Enforces remediation safety constraints</text>
+      <text x="14" y="86" font-size="12" font-weight="400" fill="#6B21A8">• Formats ITSM work notes &amp; state transitions</text>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: SUB-AGENTS & INFRASTRUCTURE ==================== -->
+  <!-- 3A: Triage & Resolution Agent -->
+  <g transform="translate(830, 290)">
+    <rect x="0" y="0" width="310" height="140" rx="14" fill="#F8FAFC" stroke="#86EFAC" stroke-width="2" />
+    <rect x="0" y="0" width="310" height="38" rx="14" fill="#15803D" />
+    <rect x="0" y="24" width="310" height="14" fill="#15803D" />
+    <text x="18" y="26" font-size="15" font-weight="700" fill="#FFFFFF">⚡ Triage &amp; Resolution Agent</text>
+    <text x="18" y="62" font-size="12" font-weight="600" fill="#1E293B">• Stacktrace &amp; K8s Error Classification</text>
+    <text x="18" y="82" font-size="12" font-weight="400" fill="#475569">• Automated Root Cause Analysis (RCA)</text>
+    <text x="18" y="102" font-size="12" font-weight="400" fill="#475569">• Proposes step-by-step remediation</text>
+    <text x="18" y="122" font-size="12" font-weight="400" fill="#475569">• Identifies safe commands vs manual checks</text>
+  </g>
+
+  <!-- 3B: NVIDIA Nemotron LLM -->
+  <g transform="translate(1170, 290)">
+    <rect x="0" y="0" width="320" height="140" rx="14" fill="#F8FAFC" stroke="#22C55E" stroke-width="2.5" />
+    <rect x="0" y="0" width="320" height="38" rx="14" fill="url(#nvidiaGrad)" />
+    <rect x="0" y="24" width="320" height="14" fill="url(#nvidiaGrad)" />
+    <text x="18" y="26" font-size="15" font-weight="700" fill="#FFFFFF">🤖 NVIDIA Nemotron LLM</text>
+    <text x="18" y="62" font-size="12" font-weight="700" fill="#166534">Model: nvidia/nemotron-3-ultra-550b-a55b</text>
+    <text x="18" y="82" font-size="12" font-weight="400" fill="#475569">• NVIDIA NIM API Integration (Remote Endpoint)</text>
+    <text x="18" y="102" font-size="12" font-weight="400" fill="#475569">• Complex multi-step SRE reasoning</text>
+    <text x="18" y="122" font-size="12" font-weight="400" fill="#475569">• Structured JSON &amp; Markdown generation</text>
+  </g>
+
+  <!-- 3C: RAG Runbook Knowledge Subsystem -->
+  <g transform="translate(830, 455)">
+    <rect x="0" y="0" width="660" height="165" rx="14" fill="#F0F9FF" stroke="#38BDF8" stroke-width="2" />
+    <rect x="0" y="0" width="660" height="34" rx="14" fill="url(#ragGrad)" />
+    <rect x="0" y="20" width="660" height="14" fill="url(#ragGrad)" />
+    <text x="18" y="24" font-size="15" font-weight="700" fill="#FFFFFF">🔍 RAG Runbook Knowledge Subsystem</text>
+
+    <!-- Sub-box 1: RAG Agent -->
+    <g transform="translate(15, 48)">
+      <rect x="0" y="0" width="190" height="100" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5" />
+      <text x="10" y="24" font-size="13" font-weight="700" fill="#0369A1">RAG Retrieval Agent</text>
+      <text x="10" y="46" font-size="11" font-weight="400" fill="#334155">• Receives incident query</text>
+      <text x="10" y="66" font-size="11" font-weight="400" fill="#334155">• Triggers vector search</text>
+      <text x="10" y="86" font-size="11" font-weight="400" fill="#334155">• RRF Rank Fusion logic</text>
+    </g>
+
+    <!-- Sub-box 2: Embedding Model -->
+    <g transform="translate(235, 48)">
+      <rect x="0" y="0" width="190" height="100" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5" />
+      <text x="10" y="24" font-size="13" font-weight="700" fill="#0369A1">NVIDIA Embedding</text>
+      <text x="10" y="44" font-size="11" font-weight="600" fill="#0284C7">nemotron-3-embed-1b</text>
+      <text x="10" y="64" font-size="11" font-weight="400" fill="#334155">• 2048-dim dense vectors</text>
+      <text x="10" y="84" font-size="11" font-weight="400" fill="#334155">• Chunked markdown parser</text>
+    </g>
+
+    <!-- Sub-box 3: Supabase pgvector -->
+    <g transform="translate(455, 48)">
+      <rect x="0" y="0" width="190" height="100" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5" />
+      <text x="10" y="24" font-size="13" font-weight="700" fill="#0369A1">Supabase pgvector</text>
+      <text x="10" y="44" font-size="11" font-weight="600" fill="#0284C7">PostgreSQL Database</text>
+      <text x="10" y="64" font-size="11" font-weight="400" fill="#334155">• sre_knowledge_chunks</text>
+      <text x="10" y="84" font-size="11" font-weight="400" fill="#334155">• Cosine semantic match</text>
+    </g>
+
+    <!-- Inter-RAG Arrows -->
+    <path d="M 207 98 L 230 98" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+    <path d="M 427 98 L 450 98" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+  </g>
+
+  <!-- 3D: ServiceNow Integration Agent -->
+  <g transform="translate(830, 645)">
+    <rect x="0" y="0" width="660" height="130" rx="14" fill="#F8FAFC" stroke="#A7F3D0" stroke-width="2" />
+    <rect x="0" y="0" width="660" height="34" rx="14" fill="url(#snGrad)" />
+    <rect x="0" y="20" width="660" height="14" fill="url(#snGrad)" />
+    <text x="18" y="24" font-size="15" font-weight="700" fill="#FFFFFF">🌐 ServiceNow Integration Agent (Instance: dev336990.service-now.com)</text>
+
+    <g transform="translate(20, 48)">
+      <rect x="0" y="0" width="195" height="68" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1" />
+      <text x="12" y="24" font-size="13" font-weight="700" fill="#065F46">Incident Lifecycle</text>
+      <text x="12" y="44" font-size="11" font-weight="400" fill="#047857">Read P1-P4 incidents, sync state</text>
+      <text x="12" y="58" font-size="11" font-weight="400" fill="#047857">(New / In Progress / Resolved)</text>
+    </g>
+
+    <g transform="translate(230, 48)">
+      <rect x="0" y="0" width="195" height="68" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1" />
+      <text x="12" y="24" font-size="13" font-weight="700" fill="#065F46">RITM &amp; SCTASK Sync</text>
+      <text x="12" y="44" font-size="11" font-weight="400" fill="#047857">Catalog tasks &amp; requested items</text>
+      <text x="12" y="58" font-size="11" font-weight="400" fill="#047857">Assigned user worklist filters</text>
+    </g>
+
+    <g transform="translate(440, 48)">
+      <rect x="0" y="0" width="200" height="68" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1" />
+      <text x="12" y="24" font-size="13" font-weight="700" fill="#065F46">Work Notes &amp; Audit</text>
+      <text x="12" y="44" font-size="11" font-weight="400" fill="#047857">Appends diagnosis &amp; root cause</text>
+      <text x="12" y="58" font-size="11" font-weight="400" fill="#047857">Updates resolution code/notes</text>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: OUTPUT LAYER ==================== -->
+  <g transform="translate(1560, 215)">
+    <!-- 4A: SRE Triage Runbook Card -->
+    <rect x="0" y="0" width="300" height="155" rx="14" fill="#F8FAFC" stroke="#D8B4FE" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="url(#outGrad)" />
+    <rect x="0" y="24" width="300" height="14" fill="url(#outGrad)" />
+    <text x="18" y="26" font-size="15" font-weight="700" fill="#FFFFFF">📋 SRE Remediation Runbook</text>
+    <text x="18" y="64" font-size="12" font-weight="600" fill="#581C87">• Executive Summary &amp; Blast Radius</text>
+    <text x="18" y="86" font-size="12" font-weight="400" fill="#3B0764">• Immediate Diagnostic CLI Commands</text>
+    <text x="18" y="108" font-size="12" font-weight="400" fill="#3B0764">• Step-by-Step Safe Mitigation Guide</text>
+    <text x="18" y="130" font-size="12" font-weight="400" fill="#3B0764">• Verification &amp; Rollback Instructions</text>
+  </g>
+
+  <g transform="translate(1560, 395)">
+    <!-- 4B: ServiceNow Record Updates -->
+    <rect x="0" y="0" width="300" height="155" rx="14" fill="#F8FAFC" stroke="#C084FC" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="#6B21A8" />
+    <rect x="0" y="24" width="300" height="14" fill="#6B21A8" />
+    <text x="18" y="26" font-size="15" font-weight="700" fill="#FFFFFF">🔄 Incident Lifecycle Updates</text>
+    <text x="18" y="64" font-size="12" font-weight="600" fill="#581C87">• Automated Work Notes Append</text>
+    <text x="18" y="86" font-size="12" font-weight="400" fill="#3B0764">• State Shift: In Progress ➔ Resolved</text>
+    <text x="18" y="108" font-size="12" font-weight="400" fill="#3B0764">• Resolution Code: Solved by Workaround</text>
+    <text x="18" y="130" font-size="12" font-weight="400" fill="#3B0764">• SCTASK Close Complete Dispatch</text>
+  </g>
+
+  <g transform="translate(1560, 575)">
+    <!-- 4C: ITSM Hub Real-Time Dashboard -->
+    <rect x="0" y="0" width="300" height="155" rx="14" fill="#F8FAFC" stroke="#A855F7" stroke-width="2" />
+    <rect x="0" y="0" width="300" height="38" rx="14" fill="#581C87" />
+    <rect x="0" y="24" width="300" height="14" fill="#581C87" />
+    <text x="18" y="26" font-size="15" font-weight="700" fill="#FFFFFF">📊 ITSM Hub &amp; Metrics</text>
+    <text x="18" y="64" font-size="12" font-weight="600" fill="#581C87">• Live SRE Active Incident Feed</text>
+    <text x="18" y="86" font-size="12" font-weight="400" fill="#3B0764">• Assigned Tasks &amp; Drill-down Modal</text>
+    <text x="18" y="108" font-size="12" font-weight="400" fill="#3B0764">• Closed Ticket Historical Archive</text>
+    <text x="18" y="130" font-size="12" font-weight="400" fill="#3B0764">• Mean-Time-to-Triage (MTTT) Metrics</text>
+  </g>
+
+  <!-- ==================== SECURITY INJECTION LINES (DAMAGED FREE) ==================== -->
+  <!-- Short direct drop into LLM -->
+  <path d="M 1250 271 L 1250 286" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowAmber)" />
+  <!-- Clear right-gutter drop into Supabase -->
+  <path d="M 1490 250 L 1500 250 L 1500 520 L 1490 520" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowAmber)" />
+  <!-- Clear right-gutter drop into ServiceNow -->
+  <path d="M 1500 520 L 1500 700 L 1490 700" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowAmber)" />
+
+  <!-- ==================== NUMBERED WORKFLOW CONNECTION ARROWS ==================== -->
+
+  <!-- [1] User -> UI (Vertical) -->
+  <path d="M 210 350 L 210 380" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowUser)" />
+  <circle cx="210" cy="365" r="14" fill="#2563EB" />
+  <text x="210" y="370" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+
+  <!-- [1] Simulator -> UI (Dashed Upward) -->
+  <path d="M 210 595 L 210 565" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowUser)" stroke-dasharray="4 4" />
+
+  <!-- [2] UI -> Orchestrator (Horizontal) -->
+  <path d="M 360 460 L 420 460" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)" />
+  <circle cx="390" cy="460" r="14" fill="#7C3AED" />
+  <text x="390" y="465" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+
+  <!-- [3] Orchestrator -> RAG Agent (Horizontal Top) -->
+  <path d="M 765 515 L 825 515" stroke="#0284C7" stroke-width="3" marker-end="url(#arrowCyan)" />
+  <circle cx="795" cy="500" r="14" fill="#0284C7" />
+  <text x="795" y="505" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+
+  <!-- [4] Supabase -> Orchestrator (Horizontal Bottom Return) -->
+  <path d="M 830 555 L 775 555" stroke="#0284C7" stroke-width="3" marker-end="url(#arrowCyan)" stroke-dasharray="6 4" />
+  <circle cx="802" cy="570" r="14" fill="#0284C7" />
+  <text x="802" y="575" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+
+  <!-- [5] Orchestrator -> Nemotron LLM (Clear Top Corridor Y=265) -->
+  <path d="M 765 265 L 1150 265 L 1170 320" fill="none" stroke="#16A34A" stroke-width="3" marker-end="url(#arrowGreen)" />
+  <circle cx="960" cy="265" r="14" fill="#16A34A" />
+  <text x="960" y="270" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+
+  <!-- Orchestrator -> Triage Agent (Direct Horizontal) -->
+  <path d="M 765 350 L 825 350" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+
+  <!-- [6] Orchestrator <-> ServiceNow Agent (Horizontal) -->
+  <path d="M 765 690 L 825 690" stroke="#059669" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <path d="M 825 715 L 765 715" stroke="#059669" stroke-width="3" marker-end="url(#arrowTeal)" stroke-dasharray="5 3" />
+  <circle cx="795" cy="702" r="14" fill="#059669" />
+  <text x="795" y="707" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+
+  <!-- [7] Orchestrator -> Output Layer (Clean Lower Corridor at Y=795) -->
+  <path d="M 765 745 C 785 795, 820 795, 840 795 L 1515 795 C 1535 795, 1550 780, 1550 740 L 1550 470 L 1555 470" fill="none" stroke="#9333EA" stroke-width="3.5" marker-end="url(#arrowMagenta)" />
+  <circle cx="1175" cy="795" r="14" fill="#9333EA" />
+  <text x="1175" y="800" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+
+  <!-- [8] Output Layer -> Web UI (Clean Gutter at Y=845 - 100% Text-Free Corridor) -->
+  <path d="M 1560 670 C 1540 845, 1500 845, 1460 845 L 430 845 C 380 845, 360 820, 360 565 L 360 520" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowUser)" stroke-dasharray="6 4" />
+  <circle cx="950" cy="845" r="14" fill="#2563EB" />
+  <text x="950" y="850" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+
+  <!-- ==================== WORKFLOW SEQUENCE FOOTER / LEGEND ==================== -->
+  <rect x="40" y="910" width="1840" height="135" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" filter="url(#shadowCard)" />
+  <rect x="40" y="910" width="1840" height="34" rx="16" fill="#F1F5F9" />
+  <rect x="40" y="930" width="1840" height="14" fill="#F1F5F9" />
+  <text x="65" y="933" font-size="14" font-weight="800" fill="#334155" letter-spacing="0.5">WORKFLOW EXECUTION LIFECYCLE (END-TO-END STEP SEQUENCE)</text>
+
+  <!-- Step 1-4 Items -->
+  <g transform="translate(65, 960)">
+    <circle cx="12" cy="10" r="12" fill="#2563EB" />
+    <text x="12" y="14" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="32" y="14" font-size="13" font-weight="700" fill="#0F172A">User / Alert Intake:</text>
+    <text x="175" y="14" font-size="12" font-weight="400" fill="#475569">SRE pastes logs or simulator ingests incident</text>
+
+    <circle cx="12" cy="40" r="12" fill="#7C3AED" />
+    <text x="12" y="44" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="32" y="44" font-size="13" font-weight="700" fill="#0F172A">Orchestrator Intake:</text>
+    <text x="180" y="44" font-size="12" font-weight="400" fill="#475569">Strands Agent plans tasks &amp; tools</text>
+  </g>
+
+  <g transform="translate(520, 960)">
+    <circle cx="12" cy="10" r="12" fill="#0284C7" />
+    <text x="12" y="14" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="32" y="14" font-size="13" font-weight="700" fill="#0F172A">RAG Embedding:</text>
+    <text x="155" y="14" font-size="12" font-weight="400" fill="#475569">Query encoded via Nemotron-3-embed-1b</text>
+
+    <circle cx="12" cy="40" r="12" fill="#0284C7" />
+    <text x="12" y="44" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="32" y="44" font-size="13" font-weight="700" fill="#0F172A">Vector Runbook Match:</text>
+    <text x="195" y="44" font-size="12" font-weight="400" fill="#475569">Top-k runbook chunks retrieved from Supabase</text>
+  </g>
+
+  <g transform="translate(1000, 960)">
+    <circle cx="12" cy="10" r="12" fill="#16A34A" />
+    <text x="12" y="14" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="32" y="14" font-size="13" font-weight="700" fill="#0F172A">LLM Synthesis:</text>
+    <text x="145" y="14" font-size="12" font-weight="400" fill="#475569">Prompt sent to Nemotron-3-Ultra-550B</text>
+
+    <circle cx="12" cy="40" r="12" fill="#059669" />
+    <text x="12" y="44" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="32" y="44" font-size="13" font-weight="700" fill="#0F172A">ITSM Sync:</text>
+    <text x="115" y="44" font-size="12" font-weight="400" fill="#475569">ServiceNow Agent reads/updates ticket &amp; tasks</text>
+  </g>
+
+  <g transform="translate(1440, 960)">
+    <circle cx="12" cy="10" r="12" fill="#9333EA" />
+    <text x="12" y="14" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="32" y="14" font-size="13" font-weight="700" fill="#0F172A">Assemble Resolution:</text>
+    <text x="180" y="14" font-size="12" font-weight="400" fill="#475569">Strands merges final runbook &amp; actions</text>
+
+    <circle cx="12" cy="40" r="12" fill="#2563EB" />
+    <text x="12" y="44" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+    <text x="32" y="44" font-size="13" font-weight="700" fill="#0F172A">Render in UI:</text>
+    <text x="130" y="44" font-size="12" font-weight="400" fill="#475569">Step-by-step guidance shown back to SRE</text>
+  </g>
+</svg>

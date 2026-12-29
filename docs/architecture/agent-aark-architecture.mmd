@@ -1,0 +1,36 @@
+flowchart LR
+    %% Agent AARK - Simple Architecture Specification
+    %% High-level leadership presentation format
+
+    classDef inputStyle fill:#EFF6FF,stroke:#3B82F6,stroke-width:2.5px,color:#1E3A8A;
+    classDef orchStyle fill:#FAF5FF,stroke:#7C3AED,stroke-width:4px,color:#4C1D95;
+    classDef subAgentStyle fill:#F0FDF4,stroke:#16A34A,stroke-width:2.5px,color:#14532D;
+    classDef outputStyle fill:#FAF5FF,stroke:#9333EA,stroke-width:2.5px,color:#581C87;
+
+    subgraph S1["1. INPUT & TRIGGERS"]
+        SRE["👨‍💻 SRE Engineer (Chat UI)"]:::inputStyle
+        INC["🎫 ServiceNow Tickets (P1-P4)"]:::inputStyle
+        SIM["⚙️ ITSM Simulator & Alerts"]:::inputStyle
+    end
+
+    subgraph S2["2. ORCHESTRATOR AGENT (CORE)"]
+        ORCH["🧠 AARK Orchestrator Agent<br/>(AWS Strands + NVIDIA Nemotron)<br/><br/><b>Loop:</b> Plan ➔ Delegate ➔ Observe ➔ Respond<br/>• Deconstructs intent & logs<br/>• Dispatches sub-agents<br/>• Safety guardrails & approval gate"]:::orchStyle
+    end
+
+    subgraph S3["3. SPECIALIZED SUB-AGENTS & RAG"]
+        TRIAGE["⚡ Triage & Classification Agent<br/>(Error code & severity extraction)"]:::subAgentStyle
+        RAG["🔍 Runbook Knowledge Agent (RAG)<br/>(Supabase pgvector semantic search)"]:::subAgentStyle
+        RES["🛠️ Resolution Agent<br/>(Proposes fix + 👤 Human-in-the-Loop)"]:::subAgentStyle
+        ITSM["🌐 ServiceNow ITSM Agent<br/>(Bi-directional PDI sync dev336990)"]:::subAgentStyle
+    end
+
+    subgraph S4["4. OUTPUT & SRE IMPACT"]
+        RES_TICKET["✅ Auto-Resolved Ticket<br/>(State 6: Solution Provided)"]:::outputStyle
+        RUNBOOK["📋 SRE Runbook Guide<br/>(RCA & verified CLI script)"]:::outputStyle
+        SNS["📧 Automated Notification<br/>(AWS SNS email to on-call)"]:::outputStyle
+    end
+
+    %% Execution flow
+    S1 ==>|"1. User Query / Alert Intake"| S2
+    S2 ==>|"2. Delegate & Execute"| S3
+    S3 ==>|"3. Synthesize & Deliver"| S4

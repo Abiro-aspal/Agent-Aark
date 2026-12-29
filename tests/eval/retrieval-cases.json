@@ -1,0 +1,362 @@
+[
+  {
+    "id": "clear-01",
+    "type": "clear",
+    "query": "High p99 API latency exceeding 1.5s SLO threshold on checkout gateway endpoints",
+    "expectedDocId": "RB-001"
+  },
+  {
+    "id": "clear-02",
+    "type": "clear",
+    "query": "Elevated HTTP 5xx error rate spike on ingress-nginx 502 Bad Gateway across checkout service",
+    "expectedDocId": "RB-002"
+  },
+  {
+    "id": "clear-03",
+    "type": "clear",
+    "query": "Kubernetes pod OOMKilled exit code 137 container CrashLoopBackOff memory limit reached",
+    "expectedDocId": "RB-003"
+  },
+  {
+    "id": "clear-04",
+    "type": "clear",
+    "query": "PostgreSQL connection pool exhausted: remaining connection slots are reserved for non-replication superuser connections",
+    "expectedDocId": "RB-004"
+  },
+  {
+    "id": "clear-05",
+    "type": "clear",
+    "query": "Redis OOM command not allowed when used memory > maxmemory with keyspace eviction spike",
+    "expectedDocId": "RB-005"
+  },
+  {
+    "id": "clear-06",
+    "type": "clear",
+    "query": "Kafka consumer group lag increasing with uncommitted offset partitions stalled on order-events topic",
+    "expectedDocId": "RB-006"
+  },
+  {
+    "id": "clear-07",
+    "type": "clear",
+    "query": "Kubernetes worker node ip-10-0-4-12 status NotReady Kubelet stopped posting status NodeMemoryPressure",
+    "expectedDocId": "RB-007"
+  },
+  {
+    "id": "clear-08",
+    "type": "clear",
+    "query": "Disk usage on root filesystem /dev/sda1 exceeds 90% No space left on device ENOSPC PredictDiskFull4h",
+    "expectedDocId": "RB-008"
+  },
+  {
+    "id": "clear-09",
+    "type": "clear",
+    "query": "TLS certificate expired for api.production.internal SSL handshake failure x509: certificate has expired CertExpiringSoon",
+    "expectedDocId": "RB-009"
+  },
+  {
+    "id": "clear-10",
+    "type": "clear",
+    "query": "Post-deployment error rate spike CanaryAnalysisFailed automated rollback required",
+    "expectedDocId": "RB-010"
+  },
+  {
+    "id": "clear-11",
+    "type": "clear",
+    "query": "API Gateway latency SLA violated with 2s response times on customer checkout microservice",
+    "expectedDocId": "RB-001"
+  },
+  {
+    "id": "clear-12",
+    "type": "clear",
+    "query": "Ingress controller returning 502 Bad Gateway and 504 Gateway Timeout during peak traffic surge",
+    "expectedDocId": "RB-002"
+  },
+  {
+    "id": "clear-13",
+    "type": "clear",
+    "query": "Pod evicted due to out of memory OOMKilled cgroup memory limit exceeded",
+    "expectedDocId": "RB-003"
+  },
+  {
+    "id": "clear-14",
+    "type": "clear",
+    "query": "PostgreSQL FATAL remaining connection slots are reserved for non-replication superuser connections",
+    "expectedDocId": "RB-004"
+  },
+  {
+    "id": "clear-15",
+    "type": "clear",
+    "query": "Redis latency spike with maxmemory reached and cache eviction storm",
+    "expectedDocId": "RB-005"
+  },
+  {
+    "id": "clear-16",
+    "type": "clear",
+    "query": "Kafka consumer group stalled with high lag on checkout-transactions topic",
+    "expectedDocId": "RB-006"
+  },
+  {
+    "id": "clear-17",
+    "type": "clear",
+    "query": "Kubernetes node NotReady condition with kubelet failing health checks",
+    "expectedDocId": "RB-007"
+  },
+  {
+    "id": "clear-18",
+    "type": "clear",
+    "query": "Filesystem /var/lib/docker 100% full No space left on device disk pressure",
+    "expectedDocId": "RB-008"
+  },
+  {
+    "id": "clear-19",
+    "type": "clear",
+    "query": "HTTPS certificate expiration alert x509 has expired for domain production",
+    "expectedDocId": "RB-009"
+  },
+  {
+    "id": "clear-20",
+    "type": "clear",
+    "query": "Canary deployment failure with 5xx error rate threshold exceeded auto rollback",
+    "expectedDocId": "RB-010"
+  },
+  {
+    "id": "clear-21",
+    "type": "clear",
+    "query": "High latency on payment gateway with p99 > 2000ms",
+    "expectedDocId": "RB-001"
+  },
+  {
+    "id": "clear-22",
+    "type": "clear",
+    "query": "Nginx ingress 502 bad gateway backend upstream connection refused",
+    "expectedDocId": "RB-002"
+  },
+  {
+    "id": "clear-23",
+    "type": "clear",
+    "query": "Container terminated exit code 137 OOMKilled",
+    "expectedDocId": "RB-003"
+  },
+  {
+    "id": "clear-24",
+    "type": "clear",
+    "query": "Postgres database connections maxed out cannot allocate connection",
+    "expectedDocId": "RB-004"
+  },
+  {
+    "id": "clear-25",
+    "type": "clear",
+    "query": "Redis memory fragmentation and out of memory error OOM",
+    "expectedDocId": "RB-005"
+  },
+  {
+    "id": "amb-01",
+    "type": "ambiguous",
+    "query": "System seems slow today",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-02",
+    "type": "ambiguous",
+    "query": "Something failed in the container",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-03",
+    "type": "ambiguous",
+    "query": "Error in backend service",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-04",
+    "type": "ambiguous",
+    "query": "Connection timed out",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-05",
+    "type": "ambiguous",
+    "query": "Application degraded in production cluster",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-06",
+    "type": "ambiguous",
+    "query": "Internal server error reported by user",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-07",
+    "type": "ambiguous",
+    "query": "Warning alert triggered in monitoring",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-08",
+    "type": "ambiguous",
+    "query": "Latency is a bit higher than normal",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-09",
+    "type": "ambiguous",
+    "query": "Service restarted unexpectedly",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-10",
+    "type": "ambiguous",
+    "query": "High CPU usage on one of the servers",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-11",
+    "type": "ambiguous",
+    "query": "Network blip detected in region",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-12",
+    "type": "ambiguous",
+    "query": "Database slow queries logged",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-13",
+    "type": "ambiguous",
+    "query": "Worker process died",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-14",
+    "type": "ambiguous",
+    "query": "Unexpected exception during request execution",
+    "expectedDocId": null
+  },
+  {
+    "id": "amb-15",
+    "type": "ambiguous",
+    "query": "Memory usage increased slightly over the weekend",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-01",
+    "type": "out_of_scope",
+    "query": "Where can I submit my receipt for corporate travel reimbursement?",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-02",
+    "type": "out_of_scope",
+    "query": "Please reset my Outlook email password and configure my mobile MFA token",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-03",
+    "type": "out_of_scope",
+    "query": "Order vegan lunch catering for the Q3 marketing kickoff meeting in room 4B",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-04",
+    "type": "out_of_scope",
+    "query": "What are the company paid holidays for Thanksgiving and Christmas 2026?",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-05",
+    "type": "out_of_scope",
+    "query": "Guest Wi-Fi conference room reception passcode is not working on my laptop",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-06",
+    "type": "out_of_scope",
+    "query": "How do I enroll in the company dental and vision health benefits?",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-07",
+    "type": "out_of_scope",
+    "query": "Requesting a replacement ergonomic keyboard and wireless mouse for desk 204",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-08",
+    "type": "out_of_scope",
+    "query": "Who approves corporate credit card expenses for team offsites?",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-09",
+    "type": "out_of_scope",
+    "query": "Parking permit sticker expired for the employee north garage lot",
+    "expectedDocId": null
+  },
+  {
+    "id": "oos-10",
+    "type": "out_of_scope",
+    "query": "Book a flight from San Francisco to New York for the annual tech summit",
+    "expectedDocId": null
+  },
+  {
+    "id": "noisy-01",
+    "type": "noisy",
+    "query": "2026/10/19 14:22:01 [error] 1422#1422: *88291 SSL_do_handshake() failed (SSL: error:0A000410:SSL routines::ssl/tls alert handshake failure) while SSL handshaking to upstream, client: 10.0.1.45, server: api.internal, request: \"POST /v1/checkout HTTP/1.1\", upstream: \"https://10.0.4.12:8443/v1/checkout\", host: \"api.internal\"",
+    "expectedDocId": null
+  },
+  {
+    "id": "noisy-02",
+    "type": "noisy",
+    "query": "2026-10-19 12:00:04.112 UTC [12044] org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication",
+    "expectedDocId": "RB-004"
+  },
+  {
+    "id": "noisy-03",
+    "type": "noisy",
+    "query": "Oct 19 08:14:22 worker-k8s-03 kernel: Memory cgroup out of memory: Killed process 31920 (checkout-srv) total-vm:4194304kB, anon-rss:2097152kB, file-rss:0kB, shmem-rss:0kB, oom_score_adj:998",
+    "expectedDocId": "RB-003"
+  },
+  {
+    "id": "noisy-04",
+    "type": "noisy",
+    "query": "1:M 19 Oct 2026 10:15:30.123 # OOM command not allowed when used memory > 'maxmemory'. Used: 16.02G, Max: 16.00G. Eviction policy volatile-lru unable to free keys.",
+    "expectedDocId": "RB-005"
+  },
+  {
+    "id": "noisy-05",
+    "type": "noisy",
+    "query": "2026/10/19 11:22:00 [error] 1420#1420: *12048 connect() failed (111: Connection refused) while connecting to upstream, client: 10.0.2.14, server: checkout.prod, request: \"POST /api/pay HTTP/1.1\", upstream: \"http://10.0.3.50:8080/api/pay\"",
+    "expectedDocId": "RB-002"
+  },
+  {
+    "id": "noisy-06",
+    "type": "noisy",
+    "query": "[2026-10-19 09:30:12,410] WARN [Consumer clientId=order-consumer-1, groupId=order-processing] Consumer group lag increasing; partition order-events-4 offset 1904201 stalled behind high watermark 2501004",
+    "expectedDocId": "RB-006"
+  },
+  {
+    "id": "noisy-07",
+    "type": "noisy",
+    "query": "Oct 19 15:44:01 host-storage-01 dockerd[1902]: write /var/lib/docker/overlay2/data/file: no space left on device error: ENOSPC systemd[1]: docker.service: Failed with result 'exit-code'.",
+    "expectedDocId": "RB-008"
+  },
+  {
+    "id": "noisy-08",
+    "type": "noisy",
+    "query": "2026-10-19 07:11:00 [CRITICAL] x509: certificate has expired or is not yet valid: current time 2026-10-19T07:11:00Z after 2026-10-18T23:59:59Z for subject CN=api.production.internal",
+    "expectedDocId": "RB-009"
+  },
+  {
+    "id": "noisy-09",
+    "type": "noisy",
+    "query": "Oct 19 16:01:22 router-core-01 bgp[802]: %BGP-5-ADJCHANGE: neighbor 192.0.2.1 Down BGP Notification sent, hold time expired error code 4 subcode 0",
+    "expectedDocId": null
+  },
+  {
+    "id": "noisy-10",
+    "type": "noisy",
+    "query": "Oct 19 17:15:00 compute-node-09 kernel: [10293.11029] mce: [Hardware Error]: Machine check events logged, CPU 14: Machine Check: 0 Bank 4: f200000000070e0f",
+    "expectedDocId": null
+  }
+]

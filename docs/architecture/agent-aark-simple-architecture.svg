@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" style="background:#F8FAFC; font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <linearGradient id="orchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#15803D" />
+    </linearGradient>
+
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#7E22CE" />
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="shadowCard" x="-5%" y="-5%" width="115%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.07" />
+    </filter>
+
+    <filter id="shadowOrch" x="-5%" y="-5%" width="115%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#7C3AED" flood-opacity="0.22" />
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="arrowBlue" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M 0 1 L 13 7 L 0 13 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowPurple" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M 0 1 L 13 7 L 0 13 z" fill="#7C3AED" />
+    </marker>
+    <marker id="arrowGreen" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M 0 1 L 13 7 L 0 13 z" fill="#16A34A" />
+    </marker>
+  </defs>
+
+  <!-- ==================== TOP BANNER ==================== -->
+  <rect x="80" y="60" width="3680" height="180" rx="28" fill="url(#headerGrad)" />
+  <text x="150" y="140" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">Agent AARK - Simple Architecture</text>
+  <text x="150" y="195" font-size="28" font-weight="400" fill="#94A3B8">AI-Powered Autonomous L1 SRE Triage &amp; ServiceNow ITSM Hub</text>
+
+  <!-- Header Tech Badges -->
+  <g transform="translate(2320, 110)">
+    <rect x="0" y="0" width="280" height="64" rx="32" fill="#312E81" stroke="#4F46E5" stroke-width="2.5" />
+    <text x="140" y="41" font-size="24" font-weight="700" fill="#E0E7FF" text-anchor="middle">AWS Strands Agents</text>
+
+    <rect x="310" y="0" width="340" height="64" rx="32" fill="#14532D" stroke="#22C55E" stroke-width="2.5" />
+    <text x="480" y="41" font-size="24" font-weight="700" fill="#DCFCE7" text-anchor="middle">NVIDIA Nemotron-3-Ultra</text>
+
+    <rect x="680" y="0" width="310" height="64" rx="32" fill="#7C2D12" stroke="#EA580C" stroke-width="2.5" />
+    <text x="835" y="41" font-size="24" font-weight="700" fill="#FFEDD5" text-anchor="middle">Supabase pgvector</text>
+
+    <rect x="1020" y="0" width="350" height="64" rx="32" fill="#334155" stroke="#94A3B8" stroke-width="2.5" />
+    <text x="1195" y="41" font-size="24" font-weight="700" fill="#F8FAFC" text-anchor="middle">ServiceNow dev336990</text>
+  </g>
+
+  <!-- ==================== 4 MAIN STAGES / COLUMNS ==================== -->
+
+  <!-- ==================== STAGE 1: INPUT & TRIGGERS ==================== -->
+  <g transform="translate(80, 290)">
+    <!-- Column Card Background -->
+    <rect x="0" y="0" width="680" height="1520" rx="28" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="3" filter="url(#shadowCard)" />
+    <rect x="0" y="0" width="680" height="110" rx="28" fill="#EFF6FF" />
+    <rect x="0" y="60" width="680" height="50" fill="#EFF6FF" />
+    <text x="40" y="70" font-size="34" font-weight="800" fill="#1E3A8A">1. INPUT &amp; TRIGGERS</text>
+
+    <!-- Card 1: SRE Engineer UI -->
+    <g transform="translate(40, 160)">
+      <rect x="0" y="0" width="600" height="380" rx="22" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2.5" />
+      <rect x="0" y="0" width="600" height="85" rx="22" fill="url(#blueGrad)" />
+      <rect x="0" y="55" width="600" height="30" fill="url(#blueGrad)" />
+      <text x="35" y="55" font-size="30" font-weight="700" fill="#FFFFFF">👨‍💻 SRE Engineer (Chat UI)</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• Pastes error stacktraces &amp; pod logs</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Asks diagnostic &amp; runbook questions</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• Approves proposed remediation steps</text>
+      <text x="35" y="325" font-size="24" font-weight="400" fill="#475569">Interface: Next.js Chatbot &amp; Dashboard</text>
+    </g>
+
+    <!-- Card 2: Inbound ServiceNow Tickets -->
+    <g transform="translate(40, 590)">
+      <rect x="0" y="0" width="600" height="380" rx="22" fill="#F8FAFC" stroke="#60A5FA" stroke-width="2.5" />
+      <rect x="0" y="0" width="600" height="85" rx="22" fill="#1D4ED8" />
+      <rect x="0" y="55" width="600" height="30" fill="#1D4ED8" />
+      <text x="35" y="55" font-size="30" font-weight="700" fill="#FFFFFF">🎫 ServiceNow ITSM Tickets</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• Production P1–P4 Incidents (INC)</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Requested Items (RITM) from Catalog</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• Catalog Fulfillment Tasks (SCTASK)</text>
+      <text x="35" y="325" font-size="24" font-weight="400" fill="#475569">Source: PDI dev336990 Table API</text>
+    </g>
+
+    <!-- Card 3: Automated Simulator -->
+    <g transform="translate(40, 1020)">
+      <rect x="0" y="0" width="600" height="420" rx="22" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2.5" />
+      <rect x="0" y="0" width="600" height="85" rx="22" fill="#1E40AF" />
+      <rect x="0" y="55" width="600" height="30" fill="#1E40AF" />
+      <text x="35" y="55" font-size="30" font-weight="700" fill="#FFFFFF">⚙️ ITSM Simulator &amp; Alerts</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• Synthetic Incident Generator</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Automated telemetry alert stream</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• K8s OOM &amp; DB connection spikes</text>
+      <text x="35" y="340" font-size="24" font-weight="400" fill="#475569">Feeds: ITSM Hub Auto-Ingestion Queue</text>
+    </g>
+  </g>
+
+  <!-- ==================== ARROW 1 -> 2 ==================== -->
+  <path d="M 760 1050 L 920 1050" stroke="#7C3AED" stroke-width="7" marker-end="url(#arrowPurple)" />
+  <circle cx="840" cy="990" r="32" fill="#7C3AED" />
+  <text x="840" y="1002" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="840" y="1110" font-size="24" font-weight="700" fill="#5B21B6" text-anchor="middle">User Query /</text>
+  <text x="840" y="1145" font-size="24" font-weight="700" fill="#5B21B6" text-anchor="middle">Alert Intake</text>
+
+  <!-- ==================== STAGE 2: ORCHESTRATOR AGENT (CORE) ==================== -->
+  <g transform="translate(940, 290)">
+    <rect x="0" y="0" width="940" height="1520" rx="32" fill="#FAF5FF" stroke="#7C3AED" stroke-width="5" filter="url(#shadowOrch)" />
+    
+    <!-- Top Header -->
+    <rect x="0" y="0" width="940" height="140" rx="32" fill="url(#orchGrad)" />
+    <rect x="0" y="90" width="940" height="50" fill="url(#orchGrad)" />
+    <text x="50" y="70" font-size="38" font-weight="900" fill="#FFFFFF">🧠 AARK Orchestrator Agent</text>
+    <text x="50" y="115" font-size="26" font-weight="600" fill="#E9D5FF">Central Brain | Powered by AWS Strands &amp; NVIDIA Nemotron</text>
+
+    <!-- REASONING LOOP BANNER -->
+    <g transform="translate(45, 175)">
+      <rect x="0" y="0" width="850" height="150" rx="22" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="3" />
+      <text x="35" y="48" font-size="25" font-weight="800" fill="#4C1D95">AUTONOMOUS REASONING LOOP</text>
+      
+      <g transform="translate(35, 70)">
+        <rect x="0" y="0" width="160" height="56" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+        <text x="80" y="37" font-size="24" font-weight="800" fill="#6D28D9" text-anchor="middle">PLAN</text>
+        <path d="M 175 28 L 205 28" stroke="#7C3AED" stroke-width="4" marker-end="url(#arrowPurple)" />
+
+        <rect x="220" y="0" width="180" height="56" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+        <text x="310" y="37" font-size="24" font-weight="800" fill="#6D28D9" text-anchor="middle">DELEGATE</text>
+        <path d="M 415 28 L 445 28" stroke="#7C3AED" stroke-width="4" marker-end="url(#arrowPurple)" />
+
+        <rect x="460" y="0" width="170" height="56" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+        <text x="545" y="37" font-size="24" font-weight="800" fill="#6D28D9" text-anchor="middle">OBSERVE</text>
+        <path d="M 645 28 L 675 28" stroke="#7C3AED" stroke-width="4" marker-end="url(#arrowPurple)" />
+
+        <rect x="690" y="0" width="180" height="56" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+        <text x="780" y="37" font-size="24" font-weight="800" fill="#6D28D9" text-anchor="middle">RESPOND</text>
+      </g>
+    </g>
+
+    <!-- Core Responsibilities (Simplified, Large Text) -->
+    <g transform="translate(45, 365)">
+      <rect x="0" y="0" width="850" height="240" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5" />
+      <text x="40" y="50" font-size="28" font-weight="800" fill="#4C1D95">📋 Intent Understanding &amp; Planning</text>
+      <text x="40" y="105" font-size="24" font-weight="600" fill="#1E293B">• Deconstructs error logs, stack traces &amp; ticket details</text>
+      <text x="40" y="155" font-size="24" font-weight="600" fill="#1E293B">• Determines diagnostic plan &amp; required sub-agents</text>
+      <text x="40" y="205" font-size="23" font-weight="400" fill="#6B21A8">• Manages Strands SDK execution lifecycle hooks</text>
+    </g>
+
+    <g transform="translate(45, 640)">
+      <rect x="0" y="0" width="850" height="240" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5" />
+      <text x="40" y="50" font-size="28" font-weight="800" fill="#4C1D95">⚡ Sub-Agent Dispatching</text>
+      <text x="40" y="105" font-size="24" font-weight="600" fill="#1E293B">• Routes error signatures to Triage Agent</text>
+      <text x="40" y="155" font-size="24" font-weight="600" fill="#1E293B">• Queries RAG Knowledge Base for matching SRE runbooks</text>
+      <text x="40" y="205" font-size="23" font-weight="400" fill="#6B21A8">• Triggers ServiceNow ITSM Agent for ticket updates</text>
+    </g>
+
+    <g transform="translate(45, 915)">
+      <rect x="0" y="0" width="850" height="240" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5" />
+      <text x="40" y="50" font-size="28" font-weight="800" fill="#4C1D95">🛡️ Safety &amp; Guardrails Engine</text>
+      <text x="40" y="105" font-size="24" font-weight="600" fill="#1E293B">• Enforces Human SRE Approval before destructive actions</text>
+      <text x="40" y="155" font-size="24" font-weight="600" fill="#1E293B">• Verifies ServiceNow record ID integrity</text>
+      <text x="40" y="205" font-size="23" font-weight="400" fill="#6B21A8">• Loop prevention: caps agent reasoning to 6 cycles</text>
+    </g>
+
+    <g transform="translate(45, 1190)">
+      <rect x="0" y="0" width="850" height="280" rx="20" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2.5" />
+      <text x="40" y="50" font-size="28" font-weight="800" fill="#4C1D95">🎯 Synthesis &amp; Response Merging</text>
+      <text x="40" y="105" font-size="24" font-weight="600" fill="#1E293B">• Assembles root cause hypothesis + step-by-step fix guide</text>
+      <text x="40" y="155" font-size="24" font-weight="600" fill="#1E293B">• Writes technical audit notes to ServiceNow incident</text>
+      <text x="40" y="205" font-size="24" font-weight="600" fill="#1E293B">• Streams interactive markdown back to SRE Chat UI</text>
+      <text x="40" y="250" font-size="22" font-weight="400" fill="#6B21A8">Execution Engine: NVIDIA Nemotron-3-Ultra NIM Endpoint</text>
+    </g>
+  </g>
+
+  <!-- ==================== ARROW 2 -> 3 ==================== -->
+  <path d="M 1880 1050 L 2040 1050" stroke="#16A34A" stroke-width="7" marker-end="url(#arrowGreen)" />
+  <circle cx="1960" cy="990" r="32" fill="#16A34A" />
+  <text x="1960" y="1002" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="1960" y="1110" font-size="24" font-weight="700" fill="#14532D" text-anchor="middle">Delegate &amp;</text>
+  <text x="1960" y="1145" font-size="24" font-weight="700" fill="#14532D" text-anchor="middle">Execute</text>
+
+  <!-- ==================== STAGE 3: SUB-AGENTS & KNOWLEDGE ==================== -->
+  <g transform="translate(2060, 290)">
+    <rect x="0" y="0" width="940" height="1520" rx="28" fill="#FFFFFF" stroke="#86EFAC" stroke-width="3" filter="url(#shadowCard)" />
+    <rect x="0" y="0" width="940" height="110" rx="28" fill="#F0FDF4" />
+    <rect x="0" y="60" width="940" height="50" fill="#F0FDF4" />
+    <text x="40" y="70" font-size="34" font-weight="800" fill="#166534">3. SPECIALIZED SUB-AGENTS &amp; RAG</text>
+
+    <!-- Sub-Agent 1: Triage Agent -->
+    <g transform="translate(40, 160)">
+      <rect x="0" y="0" width="860" height="280" rx="22" fill="#F8FAFC" stroke="#86EFAC" stroke-width="2.5" />
+      <rect x="0" y="0" width="860" height="75" rx="22" fill="url(#greenGrad)" />
+      <rect x="0" y="45" width="860" height="30" fill="url(#greenGrad)" />
+      <text x="35" y="50" font-size="28" font-weight="800" fill="#FFFFFF">⚡ Triage &amp; Classification Agent</text>
+      
+      <text x="35" y="125" font-size="24" font-weight="700" fill="#14532D">Error Signatures &amp; Severity Assessment</text>
+      <text x="35" y="175" font-size="23" font-weight="500" fill="#1E293B">• Classifies incident priority (P1 Critical, P2 High, P3, P4)</text>
+      <text x="35" y="220" font-size="23" font-weight="500" fill="#1E293B">• Extracts pod error codes, exit codes (137 OOM) &amp; DB exceptions</text>
+      <text x="35" y="260" font-size="21" font-weight="400" fill="#64748B">Determines blast radius across services</text>
+    </g>
+
+    <!-- Sub-Agent 2: Runbook Knowledge Agent (RAG) -->
+    <g transform="translate(40, 480)">
+      <rect x="0" y="0" width="860" height="300" rx="22" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.5" />
+      <rect x="0" y="0" width="860" height="75" rx="22" fill="url(#orangeGrad)" />
+      <rect x="0" y="45" width="860" height="30" fill="url(#orangeGrad)" />
+      <text x="35" y="50" font-size="28" font-weight="800" fill="#FFFFFF">🔍 Runbook Knowledge Agent (RAG)</text>
+      
+      <text x="35" y="125" font-size="24" font-weight="700" fill="#9A3412">Supabase pgvector Semantic Search</text>
+      <text x="35" y="175" font-size="23" font-weight="500" fill="#1E293B">• Encodes query with Nemotron-3-embed-1b (2048-dim vectors)</text>
+      <text x="35" y="220" font-size="23" font-weight="500" fill="#1E293B">• Matches against Supabase table: sre_knowledge_chunks</text>
+      <text x="35" y="265" font-size="23" font-weight="500" fill="#1E293B">• RRF Rank Fusion blends vector match with keyword search</text>
+    </g>
+
+    <!-- Sub-Agent 3: Resolution & Safety Agent -->
+    <g transform="translate(40, 820)">
+      <rect x="0" y="0" width="860" height="310" rx="22" fill="#F8FAFC" stroke="#86EFAC" stroke-width="2.5" />
+      <rect x="0" y="0" width="860" height="75" rx="22" fill="url(#greenGrad)" />
+      <rect x="0" y="45" width="860" height="30" fill="url(#greenGrad)" />
+      <text x="35" y="50" font-size="28" font-weight="800" fill="#FFFFFF">🛠️ Resolution &amp; Remediation Agent</text>
+      
+      <!-- Human in the Loop Badge -->
+      <g transform="translate(560, 16)">
+        <rect x="0" y="0" width="270" height="42" rx="21" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+        <text x="135" y="27" font-size="18" font-weight="800" fill="#92400E" text-anchor="middle">👤 Human-in-the-Loop</text>
+      </g>
+
+      <text x="35" y="125" font-size="24" font-weight="700" fill="#14532D">Safe Mitigation &amp; Approval Enforcement</text>
+      <text x="35" y="175" font-size="23" font-weight="500" fill="#1E293B">• Generates verified CLI diagnostic and mitigation steps</text>
+      <text x="35" y="220" font-size="23" font-weight="500" fill="#1E293B">• SRE Approval Gate: Blocks destructive actions until human signs off</text>
+      <text x="35" y="265" font-size="23" font-weight="500" fill="#1E293B">• Executes safe actions via AWS SSM (agent-lnx-01)</text>
+    </g>
+
+    <!-- Sub-Agent 4: ITSM Agent -->
+    <g transform="translate(40, 1170)">
+      <rect x="0" y="0" width="860" height="310" rx="22" fill="#F8FAFC" stroke="#0D9488" stroke-width="2.5" />
+      <rect x="0" y="0" width="860" height="75" rx="22" fill="url(#tealGrad)" />
+      <rect x="0" y="45" width="860" height="30" fill="url(#tealGrad)" />
+      <text x="35" y="50" font-size="28" font-weight="800" fill="#FFFFFF">🌐 ServiceNow ITSM Agent</text>
+      
+      <text x="35" y="125" font-size="24" font-weight="700" fill="#0F766E">Bi-Directional PDI Sync (dev336990)</text>
+      <text x="35" y="175" font-size="23" font-weight="500" fill="#1E293B">• Reads live incidents, catalog requests &amp; assigned tasks</text>
+      <text x="35" y="220" font-size="23" font-weight="500" fill="#1E293B">• Transitions state: New (1) ➔ In Progress (2) ➔ Resolved (6)</text>
+      <text x="35" y="265" font-size="23" font-weight="500" fill="#1E293B">• Appends technical audit work notes with "[Agent AARK]" prefix</text>
+    </g>
+  </g>
+
+  <!-- ==================== ARROW 3 -> 4 ==================== -->
+  <path d="M 3000 1050 L 3160 1050" stroke="#9333EA" stroke-width="7" marker-end="url(#arrowPurple)" />
+  <circle cx="3080" cy="990" r="32" fill="#9333EA" />
+  <text x="3080" y="1002" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="3080" y="1110" font-size="24" font-weight="700" fill="#6B21A8" text-anchor="middle">Synthesize &amp;</text>
+  <text x="3080" y="1145" font-size="24" font-weight="700" fill="#6B21A8" text-anchor="middle">Deliver</text>
+
+  <!-- ==================== STAGE 4: OUTPUT & OUTCOME ==================== -->
+  <g transform="translate(3180, 290)">
+    <rect x="0" y="0" width="580" height="1520" rx="28" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="3" filter="url(#shadowCard)" />
+    <rect x="0" y="0" width="580" height="110" rx="28" fill="#FAF5FF" />
+    <rect x="0" y="60" width="580" height="50" fill="#FAF5FF" />
+    <text x="40" y="70" font-size="34" font-weight="800" fill="#6B21A8">4. OUTPUT &amp; SRE IMPACT</text>
+
+    <!-- Output 1: Auto-Resolved Ticket -->
+    <g transform="translate(40, 160)">
+      <rect x="0" y="0" width="500" height="380" rx="22" fill="#F8FAFC" stroke="#C084FC" stroke-width="2.5" />
+      <rect x="0" y="0" width="500" height="85" rx="22" fill="url(#purpleGrad)" />
+      <rect x="0" y="55" width="500" height="30" fill="url(#purpleGrad)" />
+      <text x="35" y="55" font-size="28" font-weight="700" fill="#FFFFFF">✅ Auto-Resolved Ticket</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• State 6: Resolved in ServiceNow</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Close Code: Solution Provided</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• Work notes audit trail updated</text>
+      <text x="35" y="325" font-size="24" font-weight="400" fill="#6B21A8">Verified with read-back query</text>
+    </g>
+
+    <!-- Output 2: SRE Runbook Guide -->
+    <g transform="translate(40, 590)">
+      <rect x="0" y="0" width="500" height="380" rx="22" fill="#F8FAFC" stroke="#818CF8" stroke-width="2.5" />
+      <rect x="0" y="0" width="500" height="85" rx="22" fill="#4F46E5" />
+      <rect x="0" y="55" width="500" height="30" fill="#4F46E5" />
+      <text x="35" y="55" font-size="28" font-weight="700" fill="#FFFFFF">📋 SRE Runbook Guide</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• Root Cause Hypothesis (RCA)</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Verified CLI remediation script</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• Blast radius &amp; SLA estimation</text>
+      <text x="35" y="325" font-size="24" font-weight="400" fill="#4338CA">Streamed live in Chatbot UI</text>
+    </g>
+
+    <!-- Output 3: Automated SRE Notification -->
+    <g transform="translate(40, 1020)">
+      <rect x="0" y="0" width="500" height="420" rx="22" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2.5" />
+      <rect x="0" y="0" width="500" height="85" rx="22" fill="#0284C7" />
+      <rect x="0" y="55" width="500" height="30" fill="#0284C7" />
+      <text x="35" y="55" font-size="28" font-weight="700" fill="#FFFFFF">📧 Automated Notification</text>
+      
+      <text x="35" y="145" font-size="25" font-weight="600" fill="#0F172A">• AWS SNS Email Alert Dispatched</text>
+      <text x="35" y="205" font-size="25" font-weight="600" fill="#0F172A">• Post-Mortem summary report</text>
+      <text x="35" y="265" font-size="25" font-weight="600" fill="#0F172A">• Mean-Time-to-Triage (MTTT) drop</text>
+      <text x="35" y="340" font-size="24" font-weight="400" fill="#0369A1">Target: On-Call SRE Pager / Email</text>
+    </g>
+  </g>
+
+  <!-- ==================== SIMPLE WORKFLOW FOOTER STRIP ==================== -->
+  <g transform="translate(80, 1870)">
+    <rect x="0" y="0" width="3680" height="230" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3" filter="url(#shadowCard)" />
+    <rect x="0" y="0" width="3680" height="60" rx="28" fill="#F1F5F9" />
+    <rect x="0" y="35" width="3680" height="25" fill="#F1F5F9" />
+    
+    <text x="60" y="42" font-size="24" font-weight="800" fill="#334155" letter-spacing="0.5">HIGH-LEVEL EXECUTION FLOW (END-TO-END)</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(60, 85)">
+      <circle cx="30" cy="30" r="26" fill="#2563EB" />
+      <text x="30" y="40" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="75" y="28" font-size="24" font-weight="800" fill="#0F172A">Incident Triggered</text>
+      <text x="75" y="58" font-size="20" font-weight="400" fill="#475569">SRE pastes error or alert ingested</text>
+    </g>
+
+    <path d="M 640 115 L 700 115" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrowBlue)" />
+
+    <!-- Step 2 -->
+    <g transform="translate(730, 85)">
+      <circle cx="30" cy="30" r="26" fill="#7C3AED" />
+      <text x="30" y="40" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="75" y="28" font-size="24" font-weight="800" fill="#0F172A">Orchestrator Plans</text>
+      <text x="75" y="58" font-size="20" font-weight="400" fill="#475569">AWS Strands agent analyzes intent</text>
+    </g>
+
+    <path d="M 1370 115 L 1430 115" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrowPurple)" />
+
+    <!-- Step 3 -->
+    <g transform="translate(1460, 85)">
+      <circle cx="30" cy="30" r="26" fill="#EA580C" />
+      <text x="30" y="40" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="75" y="28" font-size="24" font-weight="800" fill="#0F172A">RAG Runbook Match</text>
+      <text x="75" y="58" font-size="20" font-weight="400" fill="#475569">Supabase pgvector retrieves fix</text>
+    </g>
+
+    <path d="M 2120 115 L 2180 115" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrowGreen)" />
+
+    <!-- Step 4 -->
+    <g transform="translate(2210, 85)">
+      <circle cx="30" cy="30" r="26" fill="#16A34A" />
+      <text x="30" y="40" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="75" y="28" font-size="24" font-weight="800" fill="#0F172A">Remediation &amp; SRE Sign-off</text>
+      <text x="75" y="58" font-size="20" font-weight="400" fill="#475569">Human approval before execution</text>
+    </g>
+
+    <path d="M 2920 115 L 2980 115" stroke="#94A3B8" stroke-width="4" marker-end="url(#arrowPurple)" />
+
+    <!-- Step 5 -->
+    <g transform="translate(3010, 85)">
+      <circle cx="30" cy="30" r="26" fill="#9333EA" />
+      <text x="30" y="40" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+      <text x="75" y="28" font-size="24" font-weight="800" fill="#0F172A">ServiceNow Resolved &amp; Notified</text>
+      <text x="75" y="58" font-size="20" font-weight="400" fill="#475569">State 6 marked + SNS email dispatched</text>
+    </g>
+  </g>
+</svg>

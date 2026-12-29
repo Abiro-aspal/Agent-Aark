@@ -1,0 +1,281 @@
+---
+# Prometheus AlertManager configuration for Agent AARK
+# Place in: monitoring/alert-rules.yaml
+
+groups:
+  - name: agent-aark-alerts
+    interval: 30s
+    rules:
+      # ======================================================================
+      # CRITICAL ALERTS - Page Oncall
+      # ======================================================================
+      
+      - alert: AgentAAARKHealthCheckFailing
+        expr: health_status{service="agent-aark"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK health check failing"
+          description: "Agent AARK health check has been failing for {{ $value | humanizeDuration }}. Service may be down."
+          runbook: "https://wiki.internal/agent-aark/health-check-failures"
+          dashboard: "http://grafana.internal/d/agent-aark-overview"
+
+      - alert: AgentAAARKPodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total{pod=~"agent-aark-.*"}[15m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK pod crashing repeatedly"
+          description: "Pod {{ $labels.pod }} is restarting {{ $value | humanizePercentage }} times per second"
+          runbook: "https://wiki.internal/agent-aark/pod-crash-loop"
+
+      - alert: AgentAAARKCircuitBreakerOpen
+        expr: circuit_breaker_state{service=~"nvidia|supabase|servicenow",state="OPEN"} > 0
+        for: 1m
+        labels:
+          severity: critical
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK {{ $labels.service }} circuit breaker is OPEN"
+          description: "Circuit breaker for {{ $labels.service }} is open, requests are being rejected"
+          runbook: "https://wiki.internal/agent-aark/circuit-breaker"
+
+      - alert: AgentAAARKMemoryPressure
+        expr: |
+          container_memory_usage_bytes{pod=~"agent-aark-.*"} / 
+          container_spec_memory_limit_bytes{pod=~"agent-aark-.*"} > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK pod memory usage > 90%"
+          description: "Pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of allocated memory"
+          runbook: "https://wiki.internal/agent-aark/memory-pressure"
+
+      - alert: AgentAAARKDatabaseConnectionsFailed
+        expr: |
+          rate(db_connection_errors_total{service="agent-aark"}[5m]) > 0.5
+        for: 2m
+        labels:
+          severity: critical
+          component: database
+          sre: true
+        annotations:
+          summary: "Agent AARK database connections failing"
+          description: "Database connection error rate: {{ $value | humanize }} errors/sec"
+          runbook: "https://wiki.internal/agent-aark/database-failures"
+
+      # ======================================================================
+      # HIGH PRIORITY ALERTS - Wake up, but not immediate page
+      # ======================================================================
+
+      - alert: AgentAAARKHighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{service="agent-aark",status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{service="agent-aark"}[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: high
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK error rate > 5%"
+          description: "HTTP error rate (5xx): {{ $value | humanizePercentage }}"
+          runbook: "https://wiki.internal/agent-aark/high-error-rate"
+
+      - alert: AgentAAARKHighLatency
+        expr: |
+          histogram_quantile(0.99, rate(http_request_duration_seconds_bucket{service="agent-aark"}[5m])) > 5
+        for: 10m
+        labels:
+          severity: high
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK p99 latency > 5 seconds"
+          description: "P99 latency: {{ $value | humanizeDuration }}"
+          runbook: "https://wiki.internal/agent-aark/high-latency"
+
+      - alert: AgentAAARKNVIDIAAPIErrors
+        expr: |
+          rate(nvidia_api_errors_total{service="agent-aark"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: high
+          component: nvidia
+          sre: true
+        annotations:
+          summary: "Agent AARK NVIDIA API errors elevated"
+          description: "NVIDIA API error rate: {{ $value | humanize }} errors/sec"
+          runbook: "https://wiki.internal/agent-aark/nvidia-api-errors"
+
+      - alert: AgentAAARKSupabaseConnectionFailing
+        expr: |
+          rate(supabase_connection_errors_total{service="agent-aark"}[5m]) > 0.1
+        for: 3m
+        labels:
+          severity: high
+          component: supabase
+          sre: true
+        annotations:
+          summary: "Agent AARK Supabase connection errors"
+          description: "Connection error rate: {{ $value | humanize }} errors/sec"
+          runbook: "https://wiki.internal/agent-aark/supabase-connection"
+
+      - alert: AgentAAARKServiceNowWebhookFailures
+        expr: |
+          rate(servicenow_webhook_failures_total{service="agent-aark"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: high
+          component: servicenow
+          sre: true
+        annotations:
+          summary: "Agent AARK ServiceNow webhook failures"
+          description: "Webhook failure rate: {{ $value | humanize }} failures/sec"
+          runbook: "https://wiki.internal/agent-aark/servicenow-webhook"
+
+      - alert: AgentAAARKCacheHitRateLow
+        expr: |
+          (
+            sum(rate(cache_hits_total{service="agent-aark"}[5m]))
+            /
+            (sum(rate(cache_hits_total{service="agent-aark"}[5m])) + sum(rate(cache_misses_total{service="agent-aark"}[5m])))
+          ) < 0.5
+        for: 10m
+        labels:
+          severity: high
+          component: cache
+          sre: true
+        annotations:
+          summary: "Agent AARK cache hit rate < 50%"
+          description: "Cache hit rate: {{ $value | humanizePercentage }}"
+          runbook: "https://wiki.internal/agent-aark/cache-performance"
+
+      - alert: AgentAAARKTooManyPendingRequests
+        expr: |
+          http_requests_inflight{service="agent-aark"} > 1000
+        for: 5m
+        labels:
+          severity: high
+          component: agent-aark
+          sre: true
+        annotations:
+          summary: "Agent AARK has {{ $value }} pending requests"
+          description: "Too many requests buffered in queue, may indicate performance degradation"
+          runbook: "https://wiki.internal/agent-aark/request-queue"
+
+      # ======================================================================
+      # MEDIUM PRIORITY ALERTS - Investigate within 1 hour
+      # ======================================================================
+
+      - alert: AgentAAARKCPUThrottling
+        expr: |
+          rate(container_cpu_cfs_throttled_seconds_total{pod=~"agent-aark-.*"}[5m]) > 0.1
+        for: 15m
+        labels:
+          severity: medium
+          component: agent-aark
+          sre: false
+        annotations:
+          summary: "Agent AARK pod CPU throttling detected"
+          description: "Pod {{ $labels.pod }} is being throttled {{ $value | humanizePercentage }} of the time"
+          runbook: "https://wiki.internal/agent-aark/cpu-throttling"
+
+      - alert: AgentAAARKRagasScoreDegraded
+        expr: |
+          avg(ragas_score{service="agent-aark"}) < 0.7
+        for: 30m
+        labels:
+          severity: medium
+          component: ai-quality
+          sre: false
+        annotations:
+          summary: "Agent AARK RAGAS score < 0.7"
+          description: "RAG quality score has degraded to {{ $value | humanize }}"
+          runbook: "https://wiki.internal/agent-aark/ragas-quality"
+
+      - alert: AgentAAARKOutOfKnowledgeBaseHigh
+        expr: |
+          (
+            sum(rate(triage_out_of_kb_total{service="agent-aark"}[5m]))
+            /
+            sum(rate(triage_total{service="agent-aark"}[5m]))
+          ) > 0.3
+        for: 20m
+        labels:
+          severity: medium
+          component: knowledge-base
+          sre: false
+        annotations:
+          summary: "Agent AARK > 30% of triages are out-of-KB"
+          description: "Knowledge base coverage dropping. Out-of-KB rate: {{ $value | humanizePercentage }}"
+          runbook: "https://wiki.internal/agent-aark/kb-coverage"
+
+      - alert: AgentAAARKIncidentCreationFailures
+        expr: |
+          rate(servicenow_incident_creation_errors_total{service="agent-aark"}[5m]) > 0.05
+        for: 10m
+        labels:
+          severity: medium
+          component: servicenow
+          sre: false
+        annotations:
+          summary: "Agent AARK incident creation errors"
+          description: "Incident creation error rate: {{ $value | humanize }} errors/sec"
+          runbook: "https://wiki.internal/agent-aark/incident-creation"
+
+      - alert: AgentAAARKAuthFailures
+        expr: |
+          rate(auth_failures_total{service="agent-aark"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: medium
+          component: auth
+          sre: false
+        annotations:
+          summary: "Agent AARK authentication failures elevated"
+          description: "Auth failure rate: {{ $value | humanize }} failures/sec"
+          runbook: "https://wiki.internal/agent-aark/auth-failures"
+
+      # ======================================================================
+      # LOW PRIORITY ALERTS - Log and review
+      # ======================================================================
+
+      - alert: AgentAAARKSlowQueryDetected
+        expr: |
+          histogram_quantile(0.95, rate(db_query_duration_seconds_bucket{service="agent-aark"}[5m])) > 2
+        for: 20m
+        labels:
+          severity: low
+          component: database
+          sre: false
+        annotations:
+          summary: "Agent AARK slow database queries"
+          description: "P95 query duration: {{ $value | humanizeDuration }}"
+          runbook: "https://wiki.internal/agent-aark/slow-queries"
+
+      - alert: AgentAAARKWarningLogs
+        expr: |
+          rate(log_lines_total{service="agent-aark",level="warn"}[5m]) > 1
+        for: 30m
+        labels:
+          severity: low
+          component: logging
+          sre: false
+        annotations:
+          summary: "Agent AARK warning log rate elevated"
+          description: "Warning log rate: {{ $value | humanize }} logs/sec"
+          runbook: "https://wiki.internal/agent-aark/warnings"
