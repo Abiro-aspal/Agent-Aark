@@ -1,0 +1,123 @@
+AGENT AARK - PRESENTER SCRIPT
+Audience: Mixed technical and non-technical
+Target duration: 9 minutes 0 seconds
+Note: The illustrative UI/demo content is not a real incident or measured outcome.
+
+SLIDE 1: Agent AARK
+Approximate time: 30 seconds
+
+Narration:
+Today I will walk through Agent AARK, an SRE triage and operations assistant. The project takes technical evidence such as logs or a ServiceNow incident, looks for relevant runbook context, and returns a structured triage response. For some operational paths, it can also coordinate bounded automation, with controls around higher-risk changes. This is an implementation walkthrough, not a performance or production-outcomes claim.
+
+Transition: First, let us define the operational problem the project is designed to address.
+Evidence reviewed: README.md; src/app/page.tsx; src/app/api/triage/route.ts
+
+SLIDE 2: One place to turn operational evidence into next steps
+Approximate time: 40 seconds
+
+Narration:
+During an incident, responders often move between an alert, a ticket, logs, dashboards, and runbooks. AARK brings a number of those steps into one triage experience. Its input checks look for technical signals and screen out some non-incident or adversarial inputs. The result can include severity, a root-cause assessment, remediation steps, and retrieved references. The goal is to support the responder; the system does not remove the need for operational judgment.
+
+Transition: Here is the request path that connects those pieces.
+Evidence reviewed: src/lib/agent/intentClassifier.ts; src/lib/guardrails.ts; src/lib/triageEngine.ts; src/components/ChatMessageItem.tsx
+
+SLIDE 3: A request moves through six stages
+Approximate time: 45 seconds
+
+Narration:
+The flow starts when an engineer submits a symptom or record context. Deterministic guardrails and intent checks run before analysis. The request is then enriched with runbook search results, when available. The triage route invokes the configured NVIDIA model for structured analysis, or uses the local SOP heuristic path when model access is unavailable. Finally, the interface presents the assessment and references, while the agent layer records tool and policy events.
+
+Transition: The next slide shows where those stages sit in the application architecture.
+Evidence reviewed: src/app/api/triage/route.ts; src/lib/agent/guard.ts; src/lib/agent/strandsAgent.ts; src/lib/vectorStore.ts
+
+SLIDE 4: The implementation spans UI, agent, and operations layers
+Approximate time: 50 seconds
+
+Narration:
+At the top are the chat, knowledge-base, and dashboard experiences. The Next.js triage API connects them to input checks, the agent/tool layer, hybrid retrieval, and model inference. The supporting systems include Supabase when configured, ServiceNow tools, AWS Systems Manager for a specific diagnostic and remediation workflow, and observability and evaluation code. This is a code-level topology; actual behavior still depends on environment configuration and external service access.
+
+Transition: Let us zoom into the knowledge pipeline, which supplies the evidence for grounded triage.
+Evidence reviewed: src/app/page.tsx; src/app/api/triage/route.ts; src/lib/vectorStore.ts; src/lib/agent/multiAgentOrchestrator.ts; src/lib/metrics.ts
+
+SLIDE 5: Runbooks are transformed into searchable evidence
+Approximate time: 45 seconds
+
+Narration:
+The knowledge-base UI accepts Markdown, text, JSON, and log files. The server validates the submitted content and applies admin authorization and rate limits. The chunker groups structured documents by headings or steps, extracts command snippets, and uses a sliding window for long unstructured text. The default embedding model in source is nvidia slash nemotron-3-embed-1b, and the migration defines a 2048-dimensional v2 path. Custom ingestion uses local memory only outside production; production ingestion requires configured Supabase.
+
+Transition: Once indexed, a user query can combine semantic similarity with exact technical matches.
+Evidence reviewed: src/components/KBModal.tsx; src/app/api/kb/ingest/route.ts; src/lib/documentChunker.ts; src/lib/embeddings.ts; src/lib/vectorStore.ts; supabase/migrations/20261020052600_embedding_v2.sql
+
+SLIDE 6: Hybrid retrieval combines meaning and exact signals
+Approximate time: 50 seconds
+
+Narration:
+A query is sanitized and expanded with SRE terminology, then the code requests a dense query embedding. In the Supabase path, the v2 function combines vector ranking with PostgreSQL full-text ranking using reciprocal rank fusion. The local path ranks vectors alongside lexical overlap and exact error-code matches, with an explicit boost for a matched code. The current retrieval path requests up to five chunks and applies a similarity cutoff. If embeddings are unavailable, the system marks retrieval as degraded; autonomous resolution is disallowed for degraded retrieval.
+
+Transition: Retrieved chunks become context for a structured triage response.
+Evidence reviewed: src/lib/vectorStore.ts; src/lib/retrieval/queryExpansion.ts; supabase/migrations/20261020052600_embedding_v2.sql; src/data/knowledgeBase.ts
+
+SLIDE 7: Analysis is structured for an operator to review
+Approximate time: 45 seconds
+
+Narration:
+When an NVIDIA API key is configured, the triage route uses the Nemotron-3 Ultra 550B model by default and passes retrieved evidence into its prompt. The response is parsed into fields such as title, severity, severity reasoning, summary, root cause, and steps. Retrieved source chunks and their citations are mapped into the result shown in the UI. When model access is not available, a local SOP heuristic response can still be returned. Neither path should be described as guaranteed correct; responders should verify proposed production actions.
+
+Transition: The system also has controls around what inputs and tool actions are allowed.
+Evidence reviewed: src/app/api/triage/route.ts; src/lib/agent/strandsAgent.ts; src/components/ChatMessageItem.tsx; src/lib/triageEngine.ts
+
+SLIDE 8: Safety controls are enforced at multiple layers
+Approximate time: 50 seconds
+
+Narration:
+Input defenses include regex-based prompt-injection detection, non-incident checks, and technical-signal classification. The policy layer parses intent from the user message and checks record identity and action type. High-write tools are blocked by the agent hook unless an authorization path permits them, and pending approvals are recorded. The autonomous L1 path checks grounding and retrieval status; degraded retrieval or an ineligible runbook escalates rather than auto-resolves. The exact policy is action-specific, not simply a severity-only approval rule.
+
+Transition: One concrete example is the AWS Systems Manager workflow for a CPU incident.
+Evidence reviewed: src/lib/guardrails.ts; src/lib/agent/intentClassifier.ts; src/lib/agent/policy.ts; src/lib/agent/strandsAgent.ts; src/data/knowledgeBase.ts
+
+SLIDE 9: Operational automation diagnoses first, then gates remediation
+Approximate time: 55 seconds
+
+Narration:
+The multi-agent remediation path first loads incident context from ServiceNow, then runs read-only uptime and process-list diagnostics through AWS Systems Manager. If the host appears healthy, the flow can follow a self-healed resolution path and send an AWS SNS notification. If a runaway process is identified, the flow pauses and records an approval request. After approval, it checks that the target still matches, executes the process termination, verifies host recovery, updates the ServiceNow record, and may notify subscribers. This workflow requires configured external accounts and should be tested in its target environment.
+
+Transition: These workflows surface through a set of operator-facing screens and review tools.
+Evidence reviewed: src/lib/agent/multiAgentOrchestrator.ts; src/lib/agent/executors/awsSsmExecutor.ts; src/lib/servicenow/lifecycle.ts; src/lib/awsSns.ts; src/components/ApprovalModal.tsx
+
+SLIDE 10: The interface keeps evidence and actions visible
+Approximate time: 40 seconds
+
+Narration:
+The chat experience displays severity, confidence where available, root-cause analysis, remediation steps, and source references. The knowledge-base modal exposes the runbook catalog and ingestion form. Follow-up questions can use the active incident context through the copilot route. A separate approval modal presents high-priority CloudWatch items for operator review. The sketch on this slide is an editable illustration based on these components, not a screenshot of a running environment.
+
+Transition: Before closing, here is what we verified and what still needs an integration check.
+Evidence reviewed: src/components/ChatMessageItem.tsx; src/components/KBModal.tsx; src/app/api/copilot/route.ts; src/components/ApprovalModal.tsx; src/app/dashboard/page.tsx
+
+SLIDE 11: Tests pass; two integration details need verification
+Approximate time: 55 seconds
+
+Narration:
+I ran five focused test files covering agent behavior, prompt guarding, policy authorization, and simulated executor verification: 31 tests passed and none failed. The code also includes Prometheus metrics, OpenTelemetry spans, and RAGAS evaluation hooks. Two source-level details deserve attention before relying on cloud retrieval: the v2 SQL function reads embedding_v2, while the current document-ingestion payload writes the legacy embedding field; and the general pending-approval store is in memory. The focused tests did not exercise live NVIDIA, Supabase, ServiceNow, or AWS services.
+
+Transition: The takeaway is a useful triage foundation with explicit verification work before production reliance.
+Evidence reviewed: tests/agent-part1.test.ts; tests/agent-part2.test.ts; tests/policy-authorization.test.ts; tests/executor-verification.test.ts; tests/no-prior-issue-guard.test.ts; src/lib/vectorStore.ts; supabase/migrations/20261020052600_embedding_v2.sql; src/lib/agent/approvals.ts; src/lib/metrics.ts; src/lib/observability/otel.ts; src/lib/ragasEvaluator.ts
+
+SLIDE 12: Signal in. Evidence-led, governed response out.
+Approximate time: 35 seconds
+
+Narration:
+To summarize: Agent AARK connects technical input, runbook retrieval, structured triage, and selected ITSM automation. Its strongest design idea is the combination of evidence with action controls: retrieve context, explain the assessment, and gate risky changes. The next practical steps are to align ingestion with the v2 embedding schema, confirm approval persistence and deployment configuration, and run end-to-end tests against authorized non-production integrations. Thank you; I am happy to take questions.
+
+Transition: Questions and discussion.
+Evidence reviewed: Summary of verified source review.
+
+SOURCE-LEVEL CAVEATS TO STATE IF ASKED
+- README and older schema comments describe NV-Embed-v2 / 4096 dimensions; runtime defaults to nvidia/nemotron-3-embed-1b and the v2 migration defines 2048 dimensions.
+- The current custom-ingestion REST payload in src/lib/vectorStore.ts writes the `embedding` column, while the v2 SQL search function reads `embedding_v2`. Verify/fix this mapping before relying on Supabase v2 retrieval.
+- PendingApproval records in src/lib/agent/approvals.ts are held in an in-memory Map; persistence across process restarts is not shown there.
+- The focused local tests passed without loading .env; no live NVIDIA, Supabase, ServiceNow, or AWS integration was exercised.
+- The approval policy is action-specific. Do not describe every P1/P2 or every state change as automatically requiring approval unless the specific runtime path confirms it.
+
+FOCUSED TESTS RUN
+node --import tsx --test tests/agent-part1.test.ts tests/agent-part2.test.ts tests/policy-authorization.test.ts tests/executor-verification.test.ts tests/no-prior-issue-guard.test.ts
+Result: 31 passed, 0 failed.

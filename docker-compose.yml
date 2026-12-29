@@ -1,0 +1,211 @@
+version: '3.9'
+
+services:
+  # ============================================================================
+  # Application
+  # ============================================================================
+  agent-aark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agent-aark-dev
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:9090:9090"
+    environment:
+      NODE_ENV: development
+      LOG_LEVEL: debug
+      PORT: 3000
+      ENABLE_STREAMING: 'true'
+      AGENT_MODE: 'true'
+
+      # LLM
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:?set NVIDIA_API_KEY}
+      NVIDIA_API_URL: https://integrate.api.nvidia.com/v1/chat/completions
+      DEFAULT_MODEL: nvidia/nemotron-3-ultra-550b-a55b
+
+      # Database
+      NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL:-http://localhost:54321}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?set SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?set SUPABASE_SERVICE_ROLE_KEY}
+
+      # ServiceNow
+      SERVICENOW_INSTANCE_URL: ${SERVICENOW_INSTANCE_URL:-https://dev12345.service-now.com}
+      SERVICENOW_USERNAME: ${SERVICENOW_USERNAME:-aark_bot}
+      SERVICENOW_PASSWORD: ${SERVICENOW_PASSWORD:?set SERVICENOW_PASSWORD}
+      DEFAULT_ASSIGNMENT_GROUP: SRE Team
+
+      # Auth & Security
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET (32+ chars)}
+      SERVICENOW_WEBHOOK_SECRET: ${SERVICENOW_WEBHOOK_SECRET:?set SERVICENOW_WEBHOOK_SECRET}
+      RATE_LIMIT_REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379
+
+      # Observability
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT_NAME: agent-aark-dev
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      OTEL_SERVICE_NAME: agent-aark
+      OTEL_SAMPLING_RATE: '1.0'
+
+      # Features
+      ENABLE_SEMANTIC_CACHE: 'true'
+      CACHE_TTL_MINUTES: '60'
+      ENABLE_RATE_LIMITING: 'true'
+      RATE_LIMIT_REQUESTS_PER_MINUTE: '1000'
+      ENABLE_CIRCUIT_BREAKER: 'true'
+
+    depends_on:
+      - postgres
+      - redis
+      - prometheus
+      - grafana
+      - mlflow
+      - jaeger
+    networks:
+      - agent-aark-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+
+  # ============================================================================
+  # Database
+  # ============================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: agent-aark-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: agent_aark
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=pgvector"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - agent-aark-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # Cache
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: agent-aark-redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD}"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - agent-aark-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # Monitoring
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: agent-aark-prometheus
+    ports:
+      - "127.0.0.1:9091:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./monitoring/alert-rules.yaml:/etc/prometheus/alert-rules.yaml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+    networks:
+      - agent-aark-network
+    depends_on:
+      - agent-aark
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    container_name: agent-aark-grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD}
+      GF_INSTALL_PLUGINS: 'grafana-piechart-panel'
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+      - ./monitoring/grafana-dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
+    networks:
+      - agent-aark-network
+    depends_on:
+      - prometheus
+
+  # ============================================================================
+  # Observability
+  # ============================================================================
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    container_name: agent-aark-jaeger
+    ports:
+      - "127.0.0.1:16686:16686"  # Jaeger UI
+      - "127.0.0.1:4317:4317"    # OTEL gRPC
+      - "127.0.0.1:4318:4318"    # OTEL HTTP
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+    networks:
+      - agent-aark-network
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    container_name: agent-aark-mlflow
+    ports:
+      - "127.0.0.1:5000:5000"
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+    volumes:
+      - mlflow-data:/mlflow
+    networks:
+      - agent-aark-network
+
+  # ============================================================================
+  # Development Tools
+  # ============================================================================
+  adminer:
+    image: adminer:4.8.1
+    container_name: agent-aark-adminer
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    depends_on:
+      - postgres
+    networks:
+      - agent-aark-network
+
+networks:
+  agent-aark-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+  mlflow-data:

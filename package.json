@@ -1,0 +1,78 @@
+{
+  "name": "it-triage-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --max-old-space-size=4096 scripts/start-dev.cjs dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "test": "node --env-file=.env --import tsx --test tests/**/*.test.ts",
+    "docker:build": "node scripts/docker-image.cjs build",
+    "docker:push": "node scripts/docker-image.cjs push",
+    "k8s:apply": "kubectl apply -f k8s-deployment.yaml -n agent-aark",
+    "k8s:status": "kubectl rollout status deployment/agent-aark -n agent-aark"
+  },
+  "overrides": {
+    "postcss": "^8.5.32"
+  },
+  "dependencies": {
+<<<<<<< HEAD
+    "@aws-sdk/client-ec2": "^3.1155.0",
+    "@aws-sdk/client-sns": "^3.1156.0",
+    "@aws-sdk/client-ssm": "^3.1161.0",
+    "@opentelemetry/api": "^1.9.0",
+=======
+    "@aws-sdk/client-cloudwatch": "^3.1154.0",
+    "@aws-sdk/client-sns": "^3.1154.0",
+>>>>>>> origin/main
+    "@strands-agents/harness": "^0.3.0",
+    "@strands-agents/sdk": "1.21.0",
+    "lucide-react": "^0.475.0",
+    "next": "^15.1.0",
+    "openai": "6.45.0",
+<<<<<<< HEAD
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.3.1",
+    "prom-client": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.10.1",
+    "redis": "^5.12.1",
+=======
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+>>>>>>> origin/main
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "puppeteer-core": "^25.12.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+<<<<<<< HEAD
+  "description": "**Agent AARK** is an enterprise-grade automated SRE Incident Commander powered by **NVIDIA Nemotron-3 Ultra 550B**, **NVIDIA NV-Embed-v2**, and **Supabase pgvector**.",
+=======
+  "description": "**Agent Nivi** is an enterprise-grade automated SRE Incident Commander powered by **NVIDIA Nemotron-3 Ultra 550B**, **NVIDIA NV-Embed-v2**, **Meta Llama Guard 4 (12B)**, and **Supabase pgvector**.",
+>>>>>>> origin/main
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keerthiprasadpo/Agentnivi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/keerthiprasadpo/Agentnivi/issues"
+  },
+  "homepage": "https://github.com/keerthiprasadpo/Agentnivi#readme"
+}
